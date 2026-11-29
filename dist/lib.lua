@@ -94,12 +94,13 @@ fromRGB(15,15,20),Parent=q,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(
 0.5,0,0.5,0),ClipsDescendants=true})l.Utils.Make('UICorner',{CornerRadius=UDim.
 new(0,14),Parent=u})if a.PreLoaderGui then pcall(function()a.PreLoaderGui:
 Destroy()end)a.PreLoaderGui=nil a.UpdatePreLoader=nil end local v=l.Utils.Make(
-'TextLabel',{Text='DUSK INTERFACE SUITE  \u{2022}  AFONT1337',Size=UDim2.new(1,-
-30,0,20),AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,-14),
-BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=11,TextColor3=Color3
-.fromRGB(140,140,155),TextTransparency=0.25,ZIndex=1002,Parent=u})local w=l.
-Utils.Make('ImageLabel',{Size=t and UDim2.new(0,86,0,86)or UDim2.new(0,80,0,80),
-AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),
+'TextLabel',{Text=
+'DuskLib by afont1337  \u{2022}  github.com/maximchinazesov-beep/dusk_library',
+Size=UDim2.new(1,-30,0,20),AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5
+,0,1,-14),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=11,
+TextColor3=Color3.fromRGB(140,140,155),TextTransparency=0.25,ZIndex=1002,Parent=
+u})local w=l.Utils.Make('ImageLabel',{Size=t and UDim2.new(0,86,0,86)or UDim2.
+new(0,80,0,80),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),
 BackgroundTransparency=1,Image='rbxassetid://72958619361915',ImageTransparency=t
 and 0 or 1,ZIndex=1001,Parent=u})if not t then l.Utils.TBT(w,0.5,{
 ImageTransparency=0},Enum.EasingStyle.Sine).Completed:Wait()l.Utils.TBT(w,0.4,{
@@ -458,10 +459,10 @@ false end end ar=X.CanvasPosition X.ScrollingEnabled=false X.CanvasPosition=
 Vector2.new(0,0)am.Visible=true end local au={Container=ap,Open=at,Close=as}
 table.insert(aj.SubPages,au)return au end function aj:CreateSlider(ak)ak=ak or{}
 local al=ak.Name or'Slider'local am=ak.Min or 0 local an=ak.Max or 100 local ao=
-ak.Flag or al:gsub('%s+','')local ap=l.Utils.GetConfigValue(ao,ak.Default or
-false)local aq=ak.Callback or function()end l.Flags[ao]=ap local ar=l.Utils.
-Make('Frame',{Size=UDim2.new(1,0,0,60),Parent=X},{BackgroundColor3='Section'})l.
-Utils.Make('UICorner',{CornerRadius=UDim.new(0,10),Parent=ar})l.Utils.Make(
+ak.Flag or al:gsub('%s+','')local ap=l.Utils.GetConfigValue(ao,ak.Default or am)
+local aq=ak.Callback or function()end l.Flags[ao]=ap local ar=l.Utils.Make(
+'Frame',{Size=UDim2.new(1,0,0,60),Parent=X},{BackgroundColor3='Section'})l.Utils
+.Make('UICorner',{CornerRadius=UDim.new(0,10),Parent=ar})l.Utils.Make(
 'TextLabel',{Text=al,Size=UDim2.new(1,-100,0,20),Position=UDim2.new(0,15,0,10),
 BackgroundTransparency=1,FontFace=j,TextSize=14,TextXAlignment=Enum.
 TextXAlignment.Left,Parent=ar},{TextColor3='Text'})local as=l.Utils.Make('Frame'
