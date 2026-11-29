@@ -313,7 +313,7 @@ function Library:RunLoader(MainFrame, OnComplete, loadingTitle)
 
     -- Невырезаемый бренд библиотеки внизу экрана загрузки (как у Rayfield)
     local BrandMark = Library.Utils.Make("TextLabel", {
-        Text = "DUSK INTERFACE SUITE  •  AFONT1337",
+        Text = "DuskLib by afont1337  •  github.com/maximchinazesov-beep/dusk_library",
         Size = UDim2.new(1, -30, 0, 20),
         AnchorPoint = Vector2.new(0.5, 1),
         Position = UDim2.new(0.5, 0, 1, -14),
@@ -1224,7 +1224,7 @@ function Library:CreateWindow(config)
             local min = config.Min or 0
             local max = config.Max or 100
             local flag = config.Flag or title:gsub("%s+", "")
-            local default = Library.Utils.GetConfigValue(flag, config.Default or false)
+            local default = Library.Utils.GetConfigValue(flag, config.Default or min)
             local callback = config.Callback or function() end
 
             Library.Flags[flag] = default
