@@ -33,6 +33,10 @@ local Library = {
 }
 
 function Library:Destroy()
+    SharedEnv.DS_StopExecution = true
+    SharedEnv.AutofarmEnabled = false
+    SharedEnv.CoinFarmEnabled = false
+
     for _, conn in ipairs(self.Connections) do
         if typeof(conn) == "RBXScriptConnection" then conn:Disconnect() end
     end
@@ -393,17 +397,20 @@ function Library:CreateWindow(config)
     })
     Library.Utils.Make("UIListLayout", { HorizontalAlignment = "Right", VerticalAlignment = "Bottom", Padding = UDim.new(0, 5), Parent = NotifyHolder })
 
-    local BaseScale = (SharedEnv.UIScaleSize or 125) / 125
+    local initScalePct = tonumber(SharedEnv.UIScaleSize) or 100
+    local BaseScale = initScalePct / 100
     local MainUIScale = Library.Utils.Make("UIScale", { Parent = ScreenGui, Scale = BaseScale })
 
     -- ВОТ ЭТА ФУНКЦИЯ ДОЛЖНА БЫТЬ ТУТ:
     Library.CurrentScaleVal = BaseScale
     function Library:UpdateScale(val)
-        self.CurrentScaleVal = val / 125
-        SharedEnv.UIScaleSize = val
-        local Viewport = Camera.ViewportSize
+        local num = tonumber(val) or 100
+        self.CurrentScaleVal = num / 100
+        SharedEnv.UIScaleSize = num
+        local Viewport = Camera and Camera.ViewportSize or Vector2.new(1920, 1080)
         MainUIScale.Scale = Viewport.X < 700 and (self.CurrentScaleVal * (Viewport.X / 700)) or self.CurrentScaleVal
     end
+    Library:UpdateScale(initScalePct)
 
     Library:Connect(Camera:GetPropertyChangedSignal("ViewportSize"), function()
         local Viewport = Camera.ViewportSize
@@ -1481,7 +1488,7 @@ function Library:CreateWindow(config)
             local min = config.Min or 25
             local max = config.Max or 175
             local scaleFlag = config.ScaleFlag or "UIScaleSize"
-            local defaultScale = Library.Utils.GetConfigValue(scaleFlag, config.DefaultScale or 125)
+            local defaultScale = Library.Utils.GetConfigValue(scaleFlag, config.DefaultScale or 100)
             local scaleCallback = config.ScaleCallback or function() end
 
             local colorFlag = config.ColorFlag or "ThemeAccent"
@@ -1553,14 +1560,14 @@ function Library:CreateWindow(config)
             local function UpdateScaleVisuals(val)
                 val = math.clamp(val, min, max)
                 ValInput.Text = tostring(val)
-                local pct = (val - min) / (max - min)
+                local pct = (val - min) / math.max(max - min, 1)
                 Library.Utils.TBT(SliderFill, 0.1, {Size = UDim2.new(pct, 0, 1, 0)})
                 Library.Utils.TBT(Knob, 0.1, {Position = UDim2.new(pct, 0, 0.5, 0)})
                 
-                if Library.Flags[scaleFlag] ~= val then
-                    Library.Flags[scaleFlag] = val
-                    -- ВЫЗЫВАЕМ ФУНКЦИЮ ПРИ ДВИЖЕНИИ ПОЛЗУНКА:
-                    if Library.UpdateScale then Library:UpdateScale(val) end
+                local changed = (Library.Flags[scaleFlag] ~= val)
+                Library.Flags[scaleFlag] = val
+                if Library.UpdateScale then Library:UpdateScale(val) end
+                if changed then
                     pcall(scaleCallback, val)
                 end
             end
