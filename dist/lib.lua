@@ -1,4 +1,3 @@
---[[ DuskLib UI | github.com/afont1337 | BSD-3-Clause License ]]
 local a=(...)or(getgenv and getgenv())or _G local b=game:GetService(
 'TweenService')local c=game:GetService('UserInputService')local d=game:
 GetService('Players')local e=game:GetService('RunService')local f=game:
@@ -8,8 +7,9 @@ WaitForChild('PlayerGui',10)local i=workspace.CurrentCamera local j=Font.new(
 DuskShine_Core then a.DuskShine_Core:Destroy()end local l={Flags={},
 ConfigUpdaters={},Connections={},ThemeObjects={},AnonItems={Avatars={},Names={},
 UIDs={}},Utils={},OnThemeChange=Instance.new('BindableEvent')}function l:Destroy
-()for m,n in ipairs(self.Connections)do if typeof(n)=='RBXScriptConnection'then
-n:Disconnect()end end table.clear(self.Connections)local m=h:FindFirstChild(
+()a.DS_StopExecution=true a.AutofarmEnabled=false a.CoinFarmEnabled=false for m,
+n in ipairs(self.Connections)do if typeof(n)=='RBXScriptConnection'then n:
+Disconnect()end end table.clear(self.Connections)local m=h:FindFirstChild(
 'DuskShine_Mega')if m then m:Destroy()end local n=h:FindFirstChild(
 'DuskShine_Eco')if n then n:Destroy()end end l.Unload=l.Destroy function l:
 Connect(m,n)local o=m:Connect(n)table.insert(self.Connections,o)return o end
@@ -132,687 +132,689 @@ q.EnableSearch if x==nil then x=true end local y=l.Utils.Make('ScreenGui',{Name=
 Size=UDim2.new(1,-20,1,-20),Position=UDim2.new(0,10,0,10),AnchorPoint=Vector2.
 new(0,0),BackgroundTransparency=1,Parent=y,ZIndex=100})l.Utils.Make(
 'UIListLayout',{HorizontalAlignment='Right',VerticalAlignment='Bottom',Padding=
-UDim.new(0,5),Parent=z})local A=(a.UIScaleSize or 125)/125 local B=l.Utils.Make(
-'UIScale',{Parent=y,Scale=A})l.CurrentScaleVal=A function l:UpdateScale(C)self.
-CurrentScaleVal=C/125 a.UIScaleSize=C local D=i.ViewportSize B.Scale=D.X<700 and
-(self.CurrentScaleVal*(D.X/700))or self.CurrentScaleVal end l:Connect(i:
-GetPropertyChangedSignal('ViewportSize'),function()local C=i.ViewportSize B.
-Scale=C.X<700 and(l.CurrentScaleVal*(C.X/700))or l.CurrentScaleVal end)local C=l
-.Utils.Make('CanvasGroup',{Size=w,AnchorPoint=Vector2.new(0.5,0.5),Position=
-UDim2.new(0.5,0,0.5,0),BorderSizePixel=0,GroupTransparency=1,Visible=false,
-BackgroundTransparency=0.15,Parent=y},{BackgroundColor3='Background'})l.Utils.
-Make('UICorner',{CornerRadius=UDim.new(0,14),Parent=C})l.Utils.Make('UIStroke',{
-Thickness=1,Transparency=0.5,Parent=C},{Color='Stroke'})local D=l.Utils.Make(
-'Frame',{Size=UDim2.new(0,60,1,-60),Position=UDim2.new(0,0,0,60),BorderSizePixel
-=0,BackgroundTransparency=1,ClipsDescendants=true,Parent=C})local E=l.Utils.
-Make('Frame',{Size=UDim2.new(1,14,1,14),Position=UDim2.new(0,0,0,-14),
-BorderSizePixel=0,BackgroundTransparency=0.4,ZIndex=0,Parent=D},{
-BackgroundColor3='Sidebar'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,14)
-,Parent=E})l.Utils.Make('Frame',{Size=UDim2.new(0,1,1,0),Position=UDim2.new(1,-1
-,0,0),BorderSizePixel=0,BackgroundTransparency=0.4,ZIndex=2,Parent=D},{
-BackgroundColor3='Stroke'})local F=l.Utils.Make('ScrollingFrame',{Size=UDim2.
-new(1,0,1,-70),Position=UDim2.new(0,0,0,10),BackgroundTransparency=1,
-BorderSizePixel=0,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.Y,
-CanvasSize=UDim2.new(0,0,0,0),Parent=D})l.Utils.Make('UIListLayout',{
-HorizontalAlignment='Center',Padding=UDim.new(0,10),Parent=F})local G=l.Utils.
-Make('ImageLabel',{Size=UDim2.new(0,36,0,36),Position=UDim2.new(0.5,-18,1,-50),
-Image='rbxthumb://type=AvatarHeadShot&id='..game:GetService('Players').
-LocalPlayer.UserId..'&w=100&h=100',Parent=D},{BackgroundColor3='Section'})l.
-Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=G})l.Utils.Make(
-'UIStroke',{Thickness=1,Parent=G},{Color='Stroke'})local H=l.Utils.Make(
-'TextLabel',{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text='?',Font=Enum
-.Font.GothamBold,TextSize=20,Visible=a.AnonymousMode or false,Parent=G},{
-TextColor3='Accent'})if a.AnonymousMode then G.ImageTransparency=1 G.
-BackgroundTransparency=0 G.BackgroundColor3=Color3.new(0,0,0)end table.insert(l.
-AnonItems.Avatars,{ImageObj=G,Letter=H})local I=l.Utils.Make('Frame',{Size=UDim2
-.new(1,0,0,60),Position=UDim2.new(0,0,0,0),BackgroundTransparency=1,Parent=C})l.
+UDim.new(0,5),Parent=z})local A=tonumber(a.UIScaleSize)or 100 local B=A/100
+local C=l.Utils.Make('UIScale',{Parent=y,Scale=B})l.CurrentScaleVal=B function l
+:UpdateScale(D)local E=tonumber(D)or 100 self.CurrentScaleVal=E/100 a.
+UIScaleSize=E local F=i and i.ViewportSize or Vector2.new(1920,1080)C.Scale=F.X<
+700 and(self.CurrentScaleVal*(F.X/700))or self.CurrentScaleVal end l:
+UpdateScale(A)l:Connect(i:GetPropertyChangedSignal('ViewportSize'),function()
+local D=i.ViewportSize C.Scale=D.X<700 and(l.CurrentScaleVal*(D.X/700))or l.
+CurrentScaleVal end)local D=l.Utils.Make('CanvasGroup',{Size=w,AnchorPoint=
+Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),BorderSizePixel=0,
+GroupTransparency=1,Visible=false,BackgroundTransparency=0.15,Parent=y},{
+BackgroundColor3='Background'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,
+14),Parent=D})l.Utils.Make('UIStroke',{Thickness=1,Transparency=0.5,Parent=D},{
+Color='Stroke'})local E=l.Utils.Make('Frame',{Size=UDim2.new(0,60,1,-60),
+Position=UDim2.new(0,0,0,60),BorderSizePixel=0,BackgroundTransparency=1,
+ClipsDescendants=true,Parent=D})local F=l.Utils.Make('Frame',{Size=UDim2.new(1,
+14,1,14),Position=UDim2.new(0,0,0,-14),BorderSizePixel=0,BackgroundTransparency=
+0.4,ZIndex=0,Parent=E},{BackgroundColor3='Sidebar'})l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(0,14),Parent=F})l.Utils.Make('Frame',{Size=UDim2.new(0,1,1
+,0),Position=UDim2.new(1,-1,0,0),BorderSizePixel=0,BackgroundTransparency=0.4,
+ZIndex=2,Parent=E},{BackgroundColor3='Stroke'})local G=l.Utils.Make(
+'ScrollingFrame',{Size=UDim2.new(1,0,1,-70),Position=UDim2.new(0,0,0,10),
+BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=0,
+AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(0,0,0,0),Parent=E}
+)l.Utils.Make('UIListLayout',{HorizontalAlignment='Center',Padding=UDim.new(0,10
+),Parent=G})local H=l.Utils.Make('ImageLabel',{Size=UDim2.new(0,36,0,36),
+Position=UDim2.new(0.5,-18,1,-50),Image='rbxthumb://type=AvatarHeadShot&id='..
+game:GetService('Players').LocalPlayer.UserId..'&w=100&h=100',Parent=E},{
+BackgroundColor3='Section'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),
+Parent=H})l.Utils.Make('UIStroke',{Thickness=1,Parent=H},{Color='Stroke'})local
+I=l.Utils.Make('TextLabel',{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,
+Text='?',Font=Enum.Font.GothamBold,TextSize=20,Visible=a.AnonymousMode or false,
+Parent=H},{TextColor3='Accent'})if a.AnonymousMode then H.ImageTransparency=1 H.
+BackgroundTransparency=0 H.BackgroundColor3=Color3.new(0,0,0)end table.insert(l.
+AnonItems.Avatars,{ImageObj=H,Letter=I})local J=l.Utils.Make('Frame',{Size=UDim2
+.new(1,0,0,60),Position=UDim2.new(0,0,0,0),BackgroundTransparency=1,Parent=D})l.
 Utils.Make('Frame',{Size=UDim2.new(1,0,0,1),Position=UDim2.new(0,0,1,0),
-BorderSizePixel=0,BackgroundTransparency=0.4,Parent=I},{BackgroundColor3=
-'Stroke'})local J=l.Utils.Make('Frame',{Size=UDim2.new(0,80,0,20),AnchorPoint=
+BorderSizePixel=0,BackgroundTransparency=0.4,Parent=J},{BackgroundColor3=
+'Stroke'})local K=l.Utils.Make('Frame',{Size=UDim2.new(0,80,0,20),AnchorPoint=
 Vector2.new(0,0.5),Position=UDim2.new(0,18,0.5,0),BackgroundTransparency=1,
-Parent=I})l.Utils.Make('UIListLayout',{FillDirection=Enum.FillDirection.
+Parent=J})l.Utils.Make('UIListLayout',{FillDirection=Enum.FillDirection.
 Horizontal,HorizontalAlignment=Enum.HorizontalAlignment.Left,VerticalAlignment=
 Enum.VerticalAlignment.Center,Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=J})local function K(L,M,N)local O=l.Utils.Make('TextButton',{
-LayoutOrder=M,Text='',Size=UDim2.new(0,18,0,18),Parent=J},{BackgroundColor3=L})l
-.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=O})l:Connect(O.
-MouseButton1Click,N)l:Connect(O.MouseEnter,function()l.Utils.TBT(O,0.2,{
-BackgroundTransparency=0.3})end)l:Connect(O.MouseLeave,function()l.Utils.TBT(O,
-0.2,{BackgroundTransparency=0})end)return O end local L=l.Utils.Make('Frame',{
+LayoutOrder,Parent=K})local function L(M,N,O)local P=l.Utils.Make('TextButton',{
+LayoutOrder=N,Text='',Size=UDim2.new(0,18,0,18),Parent=K},{BackgroundColor3=M})l
+.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=P})l:Connect(P.
+MouseButton1Click,O)l:Connect(P.MouseEnter,function()l.Utils.TBT(P,0.2,{
+BackgroundTransparency=0.3})end)l:Connect(P.MouseLeave,function()l.Utils.TBT(P,
+0.2,{BackgroundTransparency=0})end)return P end local M=l.Utils.Make('Frame',{
 Size=UDim2.new(0,250,1,0),Position=UDim2.new(0,105,0,0),BackgroundTransparency=1
-,Parent=I})l.Utils.Make('UIListLayout',{FillDirection=Enum.FillDirection.
+,Parent=J})l.Utils.Make('UIListLayout',{FillDirection=Enum.FillDirection.
 Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.
-SortOrder.LayoutOrder,Parent=L})l.Utils.Make('TextLabel',{LayoutOrder=1,Text=s,
+SortOrder.LayoutOrder,Parent=M})l.Utils.Make('TextLabel',{LayoutOrder=1,Text=s,
 AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,1,0),
-BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=20,Parent=L},{
+BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=20,Parent=M},{
 TextColor3='Text'})l.Utils.Make('TextLabel',{LayoutOrder=2,Text=' '..t,
 AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,1,0),
-BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=20,Parent=L},{
+BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=20,Parent=M},{
 TextColor3='Accent'})l.Utils.Make('TextLabel',{LayoutOrder=3,Text='  '..u,
 AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,1,0),
-BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=14,Parent=L},{
+BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=14,Parent=M},{
 TextColor3='SubText'})l.Utils.Make('Frame',{LayoutOrder=4,Size=UDim2.new(0,15,0,
-0),BackgroundTransparency=1,Parent=L})local M=l.Utils.Make('Frame',{LayoutOrder=
-5,AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,0,24),Parent=L},{
+0),BackgroundTransparency=1,Parent=M})local N=l.Utils.Make('Frame',{LayoutOrder=
+5,AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,0,24),Parent=M},{
 BackgroundColor3='Section'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),
-Parent=M})l.Utils.Make('UIStroke',{Thickness=1,Parent=M},{Color='Stroke'})l.
+Parent=N})l.Utils.Make('UIStroke',{Thickness=1,Parent=N},{Color='Stroke'})l.
 Utils.Make('UIListLayout',{FillDirection=Enum.FillDirection.Horizontal,
-VerticalAlignment=Enum.VerticalAlignment.Center,Padding=UDim.new(0,6),Parent=M})
+VerticalAlignment=Enum.VerticalAlignment.Center,Padding=UDim.new(0,6),Parent=N})
 l.Utils.Make('UIPadding',{PaddingLeft=UDim.new(0,10),PaddingRight=UDim.new(0,12)
-,Parent=M})local N=l.Utils.Make('Frame',{Size=UDim2.new(0,8,0,8),
-BackgroundColor3=Color3.fromRGB(15,205,105),Parent=M})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(1,0),Parent=N})local O=l.Utils.Make('TextLabel',{Text=
+,Parent=N})local O=l.Utils.Make('Frame',{Size=UDim2.new(0,8,0,8),
+BackgroundColor3=Color3.fromRGB(15,205,105),Parent=N})l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=O})local P=l.Utils.Make('TextLabel',{Text=
 'Loading...',AutomaticSize=Enum.AutomaticSize.X,Size=UDim2.new(0,0,1,0),
-BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=12,Parent=M},{
-TextColor3='SubText'})local P=l.Utils.Make('Frame',{Size=UDim2.new(0,175,0,32),
+BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=12,Parent=N},{
+TextColor3='SubText'})local Q=l.Utils.Make('Frame',{Size=UDim2.new(0,175,0,32),
 AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-20,0.5,0),
-BackgroundTransparency=1,Parent=I})P.Visible=x local Q=l.Utils.Make('Frame',{
-Size=UDim2.new(1,0,1,0),Parent=P},{BackgroundColor3='Section'})l.Utils.Make(
-'UICorner',{CornerRadius=UDim.new(1,0),Parent=Q})l.Utils.Make('UIStroke',{Parent
-=Q},{Color='Stroke'})l.Utils.Make('ImageLabel',{Size=UDim2.new(0,16,0,16),
+BackgroundTransparency=1,Parent=J})Q.Visible=x local R=l.Utils.Make('Frame',{
+Size=UDim2.new(1,0,1,0),Parent=Q},{BackgroundColor3='Section'})l.Utils.Make(
+'UICorner',{CornerRadius=UDim.new(1,0),Parent=R})l.Utils.Make('UIStroke',{Parent
+=R},{Color='Stroke'})l.Utils.Make('ImageLabel',{Size=UDim2.new(0,16,0,16),
 Position=UDim2.new(1,-24,0.5,0),AnchorPoint=Vector2.new(0,0.5),
 BackgroundTransparency=1,Image='rbxassetid://3926305904',ImageRectOffset=Vector2
-.new(964,324),ImageRectSize=Vector2.new(36,36),Parent=P},{ImageColor3='SubText'}
-)local R=l.Utils.Make('TextBox',{Size=UDim2.new(1,-40,1,0),Position=UDim2.new(0,
+.new(964,324),ImageRectSize=Vector2.new(36,36),Parent=Q},{ImageColor3='SubText'}
+)local S=l.Utils.Make('TextBox',{Size=UDim2.new(1,-40,1,0),Position=UDim2.new(0,
 12,0,0),BackgroundTransparency=1,PlaceholderText='Search...',Text='',Font=Enum.
 Font.GothamMedium,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,
-ClearTextOnFocus=false,Parent=P},{TextColor3='Text',PlaceholderColor3='SubText'}
-)local S=l.Utils.Make('CanvasGroup',{Name='FloatingWidget',Size=UDim2.new(0,50,0
+ClearTextOnFocus=false,Parent=Q},{TextColor3='Text',PlaceholderColor3='SubText'}
+)local T=l.Utils.Make('CanvasGroup',{Name='FloatingWidget',Size=UDim2.new(0,50,0
 ,50),Position=UDim2.new(0.5,0,0.1,0),AnchorPoint=Vector2.new(0.5,0.5),
 GroupTransparency=1,Visible=false,ZIndex=15,Parent=y},{BackgroundColor3=
-'Sidebar'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=S})l.Utils
-.Make('UIStroke',{Thickness=2,Parent=S},{Color='Accent'})l.Utils.Make(
+'Sidebar'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=T})l.Utils
+.Make('UIStroke',{Thickness=2,Parent=T},{Color='Accent'})l.Utils.Make(
 'ImageLabel',{Size=UDim2.new(0,26,0,26),Position=UDim2.new(0.5,0,0.5,0),
 AnchorPoint=Vector2.new(0.5,0.5),BackgroundTransparency=1,Image=
-'rbxassetid://72958619361915',ZIndex=16,Parent=S},{ImageColor3='Text'})local T=l
+'rbxassetid://72958619361915',ZIndex=16,Parent=T},{ImageColor3='Text'})local U=l
 .Utils.Make('TextButton',{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=
-'',ZIndex=17,Parent=S})local U=l.Utils.Make('TextButton',{Size=UDim2.new(0,140,0
+'',ZIndex=17,Parent=T})local V=l.Utils.Make('TextButton',{Size=UDim2.new(0,140,0
 ,40),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,-60),Text=
 'Open Menu',Font=Enum.Font.GothamBold,TextSize=14,Visible=false,ZIndex=15,Parent
 =y},{BackgroundColor3='Sidebar',TextColor3='Text'})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(0,8),Parent=U})l.Utils.Make('UIStroke',{ApplyStrokeMode=
-Enum.ApplyStrokeMode.Border,Thickness=2,Parent=U},{Color='Accent'})local 
-function V()if C.Visible then l.Utils.TBT(C,0.3,{GroupTransparency=1,Size=UDim2.
+CornerRadius=UDim.new(0,8),Parent=V})l.Utils.Make('UIStroke',{ApplyStrokeMode=
+Enum.ApplyStrokeMode.Border,Thickness=2,Parent=V},{Color='Accent'})local 
+function W()if D.Visible then l.Utils.TBT(D,0.3,{GroupTransparency=1,Size=UDim2.
 new(0,700,0,400)},Enum.EasingStyle.Back,Enum.EasingDirection.In).Completed:Wait(
-)C.Visible=false if a.CloserType=='Floating Logo'then S.Visible=true S.Size=
-UDim2.new(0,0,0,0)l.Utils.TBT(S,0.4,{Size=UDim2.new(0,50,0,50),GroupTransparency
-=0},Enum.EasingStyle.Back,Enum.EasingDirection.Out)else U.Visible=true U.
-BackgroundTransparency=1 l.Utils.TBT(U,0.4,{Position=UDim2.new(0.5,0,0,10),
+)D.Visible=false if a.CloserType=='Floating Logo'then T.Visible=true T.Size=
+UDim2.new(0,0,0,0)l.Utils.TBT(T,0.4,{Size=UDim2.new(0,50,0,50),GroupTransparency
+=0},Enum.EasingStyle.Back,Enum.EasingDirection.Out)else V.Visible=true V.
+BackgroundTransparency=1 l.Utils.TBT(V,0.4,{Position=UDim2.new(0.5,0,0,10),
 BackgroundTransparency=0},Enum.EasingStyle.Back,Enum.EasingDirection.Out)end
-else if a.CloserType=='Floating Logo'then l.Utils.TBT(S,0.3,{Size=UDim2.new(0,0,
+else if a.CloserType=='Floating Logo'then l.Utils.TBT(T,0.3,{Size=UDim2.new(0,0,
 0,0),GroupTransparency=1},Enum.EasingStyle.Back,Enum.EasingDirection.In).
-Completed:Wait()S.Visible=false else l.Utils.TBT(U,0.3,{Position=UDim2.new(0.5,0
-,0,-50)},Enum.EasingStyle.Back,Enum.EasingDirection.In).Completed:Wait()U.
-Visible=false end C.Visible=true l.Utils.TBT(C,0.4,{GroupTransparency=0,Size=w},
-Enum.EasingStyle.Back,Enum.EasingDirection.Out)end end l:Connect(T.
-MouseButton1Click,V)l:Connect(U.MouseButton1Click,V)K('Green',3,function()l:
-ToggleTheme()end)K('Yellow',2,V)K('Red',1,function()if C:FindFirstChild(
-'CloseConfirmationOverlay')then return end local W=l.Utils.Make('Frame',{Name=
+Completed:Wait()T.Visible=false else l.Utils.TBT(V,0.3,{Position=UDim2.new(0.5,0
+,0,-50)},Enum.EasingStyle.Back,Enum.EasingDirection.In).Completed:Wait()V.
+Visible=false end D.Visible=true l.Utils.TBT(D,0.4,{GroupTransparency=0,Size=w},
+Enum.EasingStyle.Back,Enum.EasingDirection.Out)end end l:Connect(U.
+MouseButton1Click,W)l:Connect(V.MouseButton1Click,W)L('Green',3,function()l:
+ToggleTheme()end)L('Yellow',2,W)L('Red',1,function()if D:FindFirstChild(
+'CloseConfirmationOverlay')then return end local X=l.Utils.Make('Frame',{Name=
 'CloseConfirmationOverlay',Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.new(0
-,0,0),BackgroundTransparency=1,ZIndex=100,Parent=C})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(0,14),Parent=W})local X=l.Utils.Make('Frame',{Size=UDim2.
+,0,0),BackgroundTransparency=1,ZIndex=100,Parent=D})l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(0,14),Parent=X})local Y=l.Utils.Make('Frame',{Size=UDim2.
 new(0,280,0,140),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,
-20),BackgroundTransparency=1,ZIndex=101,Parent=W},{BackgroundColor3='Section'})l
-.Utils.Make('UICorner',{CornerRadius=UDim.new(0,12),Parent=X})local Y=l.Utils.
-Make('UIStroke',{Thickness=1,Transparency=1,Parent=X},{Color='Stroke'})local Z=l
+20),BackgroundTransparency=1,ZIndex=101,Parent=X},{BackgroundColor3='Section'})l
+.Utils.Make('UICorner',{CornerRadius=UDim.new(0,12),Parent=Y})local Z=l.Utils.
+Make('UIStroke',{Thickness=1,Transparency=1,Parent=Y},{Color='Stroke'})local _=l
 .Utils.Make('TextLabel',{Text='Close Script?',Size=UDim2.new(1,0,0,30),Position=
 UDim2.new(0,0,0,15),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=
-18,TextTransparency=1,ZIndex=102,Parent=X},{TextColor3='Text'})local _=l.Utils.
+18,TextTransparency=1,ZIndex=102,Parent=Y},{TextColor3='Text'})local aa=l.Utils.
 Make('TextLabel',{Text='Are you sure you want to exit?',Size=UDim2.new(1,0,0,20)
 ,Position=UDim2.new(0,0,0,45),BackgroundTransparency=1,Font=Enum.Font.
-GothamMedium,TextSize=13,TextTransparency=1,ZIndex=102,Parent=X},{TextColor3=
-'SubText'})local aa=l.Utils.Make('Frame',{Size=UDim2.new(1,-40,0,35),Position=
-UDim2.new(0,20,1,-50),BackgroundTransparency=1,ZIndex=102,Parent=X})l.Utils.
+GothamMedium,TextSize=13,TextTransparency=1,ZIndex=102,Parent=Y},{TextColor3=
+'SubText'})local ab=l.Utils.Make('Frame',{Size=UDim2.new(1,-40,0,35),Position=
+UDim2.new(0,20,1,-50),BackgroundTransparency=1,ZIndex=102,Parent=Y})l.Utils.
 Make('UIListLayout',{FillDirection=Enum.FillDirection.Horizontal,
 HorizontalAlignment=Enum.HorizontalAlignment.Center,Padding=UDim.new(0.06,0),
-SortOrder=Enum.SortOrder.LayoutOrder,Parent=aa})local ab=l.Utils.Make(
+SortOrder=Enum.SortOrder.LayoutOrder,Parent=ab})local ac=l.Utils.Make(
 'TextButton',{LayoutOrder=1,Text='Continue',Size=UDim2.new(0.47,0,1,0),Font=Enum
 .Font.GothamMedium,TextSize=13,AutoButtonColor=false,BackgroundTransparency=1,
-TextTransparency=1,ZIndex=103,Parent=aa},{BackgroundColor3='Sidebar',TextColor3=
-'Text'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,8),Parent=ab})local ac=
-l.Utils.Make('UIStroke',{Thickness=1,Transparency=1,Parent=ab},{Color='Stroke'})
-local ad=l.Utils.Make('TextButton',{LayoutOrder=2,Text='Close',Size=UDim2.new(
+TextTransparency=1,ZIndex=103,Parent=ab},{BackgroundColor3='Sidebar',TextColor3=
+'Text'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,8),Parent=ac})local ad=
+l.Utils.Make('UIStroke',{Thickness=1,Transparency=1,Parent=ac},{Color='Stroke'})
+local ae=l.Utils.Make('TextButton',{LayoutOrder=2,Text='Close',Size=UDim2.new(
 0.47,0,1,0),Font=Enum.Font.GothamBold,TextSize=13,AutoButtonColor=false,
-BackgroundTransparency=1,TextTransparency=1,ZIndex=103,Parent=aa},{
+BackgroundTransparency=1,TextTransparency=1,ZIndex=103,Parent=ab},{
 BackgroundColor3='Red',TextColor3='Text'})l.Utils.Make('UICorner',{CornerRadius=
-UDim.new(0,8),Parent=ad})l.Utils.TBT(W,0.3,{BackgroundTransparency=0.4})l.Utils.
-TBT(X,0.4,{Position=UDim2.new(0.5,0,0.5,0),BackgroundTransparency=0},Enum.
-EasingStyle.Back,Enum.EasingDirection.Out)l.Utils.TBT(Y,0.3,{Transparency=0})l.
-Utils.TBT(Z,0.3,{TextTransparency=0})l.Utils.TBT(_,0.3,{TextTransparency=0})l.
-Utils.TBT(ab,0.3,{BackgroundTransparency=0,TextTransparency=0})l.Utils.TBT(ac,
-0.3,{Transparency=0})l.Utils.TBT(ad,0.3,{BackgroundTransparency=0,
-TextTransparency=0})l:Connect(ab.MouseEnter,function()l.Utils.TBT(ac,0.2,{Color=
-l.CurrentTheme.Accent})end)l:Connect(ab.MouseLeave,function()l.Utils.TBT(ac,0.2,
-{Color=l.CurrentTheme.Stroke})end)local ae=Instance.new('UIScale',ad)l:Connect(
-ad.MouseEnter,function()l.Utils.TBT(ae,0.2,{Scale=1.05})end)l:Connect(ad.
-MouseLeave,function()l.Utils.TBT(ae,0.2,{Scale=1})end)local function af()l.Utils
-.TBT(W,0.3,{BackgroundTransparency=1})local ag=l.Utils.TBT(X,0.3,{Position=UDim2
+UDim.new(0,8),Parent=ae})l.Utils.TBT(X,0.3,{BackgroundTransparency=0.4})l.Utils.
+TBT(Y,0.4,{Position=UDim2.new(0.5,0,0.5,0),BackgroundTransparency=0},Enum.
+EasingStyle.Back,Enum.EasingDirection.Out)l.Utils.TBT(Z,0.3,{Transparency=0})l.
+Utils.TBT(_,0.3,{TextTransparency=0})l.Utils.TBT(aa,0.3,{TextTransparency=0})l.
+Utils.TBT(ac,0.3,{BackgroundTransparency=0,TextTransparency=0})l.Utils.TBT(ad,
+0.3,{Transparency=0})l.Utils.TBT(ae,0.3,{BackgroundTransparency=0,
+TextTransparency=0})l:Connect(ac.MouseEnter,function()l.Utils.TBT(ad,0.2,{Color=
+l.CurrentTheme.Accent})end)l:Connect(ac.MouseLeave,function()l.Utils.TBT(ad,0.2,
+{Color=l.CurrentTheme.Stroke})end)local af=Instance.new('UIScale',ae)l:Connect(
+ae.MouseEnter,function()l.Utils.TBT(af,0.2,{Scale=1.05})end)l:Connect(ae.
+MouseLeave,function()l.Utils.TBT(af,0.2,{Scale=1})end)local function ag()l.Utils
+.TBT(X,0.3,{BackgroundTransparency=1})local ah=l.Utils.TBT(Y,0.3,{Position=UDim2
 .new(0.5,0,0.5,20),BackgroundTransparency=1},Enum.EasingStyle.Back,Enum.
-EasingDirection.In)l.Utils.TBT(Y,0.2,{Transparency=1})l.Utils.TBT(Z,0.2,{
-TextTransparency=1})l.Utils.TBT(_,0.2,{TextTransparency=1})l.Utils.TBT(ab,0.2,{
-BackgroundTransparency=1,TextTransparency=1})l.Utils.TBT(ac,0.2,{Transparency=1}
-)l.Utils.TBT(ad,0.2,{BackgroundTransparency=1,TextTransparency=1})ag.Completed:
-Connect(function()W:Destroy()end)end l:Connect(ab.MouseButton1Click,function()l.
-Utils.CreateRipple(ab)af()end)l:Connect(ad.MouseButton1Click,function()l.Utils.
-TBT(C,0.3,{GroupTransparency=1,Size=UDim2.new(0,700,0,400)},Enum.EasingStyle.
+EasingDirection.In)l.Utils.TBT(Z,0.2,{Transparency=1})l.Utils.TBT(_,0.2,{
+TextTransparency=1})l.Utils.TBT(aa,0.2,{TextTransparency=1})l.Utils.TBT(ac,0.2,{
+BackgroundTransparency=1,TextTransparency=1})l.Utils.TBT(ad,0.2,{Transparency=1}
+)l.Utils.TBT(ae,0.2,{BackgroundTransparency=1,TextTransparency=1})ah.Completed:
+Connect(function()X:Destroy()end)end l:Connect(ac.MouseButton1Click,function()l.
+Utils.CreateRipple(ac)ag()end)l:Connect(ae.MouseButton1Click,function()l.Utils.
+TBT(D,0.3,{GroupTransparency=1,Size=UDim2.new(0,700,0,400)},Enum.EasingStyle.
 Back,Enum.EasingDirection.In)task.delay(0.3,function()l:Destroy()end)end)end)
 local aa=Instance.new('Frame')aa.Size=UDim2.new(1,-60,1,-60)aa.Position=UDim2.
-new(0,60,0,60)aa.BackgroundTransparency=1 aa.ClipsDescendants=true aa.Parent=C
-local ab,ac,ad,ae I.InputBegan:Connect(function(af)if af.UserInputType==Enum.
+new(0,60,0,60)aa.BackgroundTransparency=1 aa.ClipsDescendants=true aa.Parent=D
+local ab,ac,ad,ae J.InputBegan:Connect(function(af)if af.UserInputType==Enum.
 UserInputType.MouseButton1 or af.UserInputType==Enum.UserInputType.Touch then ab
-=true ad=af.Position ae=C.Position end end)I.InputChanged:Connect(function(af)if
+=true ad=af.Position ae=D.Position end end)J.InputChanged:Connect(function(af)if
 af.UserInputType==Enum.UserInputType.MouseMovement or af.UserInputType==Enum.
 UserInputType.Touch then ac=af end end)l:Connect(c.InputChanged,function(af)if
-af==ac and ab then local ag=af.Position-ad C.Position=UDim2.new(ae.X.Scale,ae.X.
+af==ac and ab then local ag=af.Position-ad D.Position=UDim2.new(ae.X.Scale,ae.X.
 Offset+ag.X,ae.Y.Scale,ae.Y.Offset+ag.Y)end end)l:Connect(c.InputEnded,function(
 af)if af.UserInputType==Enum.UserInputType.MouseButton1 or af.UserInputType==
-Enum.UserInputType.Touch then ab=false end end)r={MainFrame=C,TabsContainer=F,
-PagesContainer=aa,Tabs={},CurrentTab=nil,ToggleMenu=V}function r:SetOnlineStatus
-(af)O.Text=tostring(af)l.Utils.TBT(N,0.4,{BackgroundColor3=Color3.fromRGB(255,
-255,255)})task.delay(0.4,function()l.Utils.TBT(N,0.4,{BackgroundColor3=Color3.
+Enum.UserInputType.Touch then ab=false end end)r={MainFrame=D,TabsContainer=G,
+PagesContainer=aa,Tabs={},CurrentTab=nil,ToggleMenu=W}function r:SetOnlineStatus
+(af)P.Text=tostring(af)l.Utils.TBT(O,0.4,{BackgroundColor3=Color3.fromRGB(255,
+255,255)})task.delay(0.4,function()l.Utils.TBT(O,0.4,{BackgroundColor3=Color3.
 fromRGB(15,205,105)})end)end function r:SelectTab(af)if self.CurrentTab==af.Btn
-then return end if R and R.Text~=''then R.Text=''end self.CurrentTab=af.Btn for
-ag,W in ipairs(self.Tabs)do local X=(W.Btn==af.Btn)if X then W.Page.Visible=true
-W.Page.Position=UDim2.new(0,0,0,25)l.Utils.TBT(W.Page,0.3,{Position=UDim2.new(0,
-0,0,5)},Enum.EasingStyle.Quint)l.ThemeObjects[W.Icon]={ImageColor3='Accent'}l.
-ThemeObjects[W.Indicator]={BackgroundColor3='Accent'}local Y=W.Indicator:
-FindFirstChild('DuskShine_Gradient')if Y then Y:Destroy()end W.Indicator.
-BackgroundColor3=l.CurrentTheme.Accent W.Icon.ImageColor3=l.CurrentTheme.Accent
-l.Utils.TBT(W.Icon,0.3,{Size=UDim2.new(1.15,0,1.15,0),Rotation=-12},Enum.
-EasingStyle.Back)l.Utils.TBT(W.Indicator,0.3,{BackgroundTransparency=0})else W.
-Page.Visible=false l.ThemeObjects[W.Icon]={ImageColor3='SubText'}l.ThemeObjects[
-W.Indicator]={BackgroundColor3='SubText'}local Y=W.Indicator:FindFirstChild(
-'DuskShine_Gradient')if Y then Y:Destroy()end W.Indicator.BackgroundColor3=l.
-CurrentTheme.SubText W.Icon.ImageColor3=l.CurrentTheme.SubText l.Utils.TBT(W.
-Icon,0.2,{Size=UDim2.new(1,0,1,0),Rotation=0})l.Utils.TBT(W.Indicator,0.2,{
-BackgroundTransparency=1})end end end function r:CreateTab(af)af=af or{}local ag
-=af.Name or'Unknown'local W=af.Icon or'18957829775'local X=Instance.new(
-'ScrollingFrame')X.Size=UDim2.new(1,-4,1,-15)X.Position=UDim2.new(0,0,0,5)X.
-BackgroundTransparency=1 X.BorderSizePixel=0 X.ScrollBarThickness=2 X.
-ScrollBarImageTransparency=0.2 X.Visible=false X.Parent=self.PagesContainer X.
-AutomaticCanvasSize=Enum.AutomaticSize.Y X.CanvasSize=UDim2.new(0,0,0,0)l.
-ThemeObjects[X]={ScrollBarImageColor3='SubText'}X.ScrollBarImageColor3=l.
-CurrentTheme.SubText local Y=Instance.new('UIListLayout',X)Y.Padding=UDim.new(0,
-12)Y.SortOrder=Enum.SortOrder.LayoutOrder local Z=Instance.new('UIPadding',X)Z.
-PaddingTop=UDim.new(0,10)Z.PaddingLeft=UDim.new(0,25)Z.PaddingRight=UDim.new(0,
-25)Z.PaddingBottom=UDim.new(0,15)local _=Instance.new('ImageButton',self.
-TabsContainer)_.Size=UDim2.new(0,32,0,32)_.BackgroundTransparency=1 _.
-AutoButtonColor=false local ah=Instance.new('ImageLabel',_)ah.Size=UDim2.new(1,0
-,1,0)ah.AnchorPoint=Vector2.new(0.5,0.5)ah.Position=UDim2.new(0.5,0,0.5,0)ah.
-BackgroundTransparency=1 ah.Image='rbxassetid://'..W l.ThemeObjects[ah]={
-ImageColor3='SubText'}ah.ImageColor3=l.CurrentTheme.SubText local ai=l.Utils.
-Make('Frame',{Size=UDim2.new(0,4,0.5,0),Position=UDim2.new(0,-10,0.5,0),
-AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,Parent=_,
-BackgroundColor3=l.CurrentTheme.SubText})l.ThemeObjects[ai]={BackgroundColor3=
-'SubText'}l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=ai})local
-aj={Name=ag,Page=X,Btn=_,Icon=ah,Indicator=ai,SubPages={}}table.insert(self.Tabs
-,aj)_.MouseButton1Click:Connect(function()if r.CurrentTab==aj.Btn then for ak,al
-in ipairs(aj.SubPages)do if al.Close then al.Close()end end else r:SelectTab(aj)
-end end)function aj:CreateButton(ak)ak=ak or{}local al=ak.Name or'Button'local
-am=ak.Callback or function()end local an=l.Utils.Make('TextButton',{Size=UDim2.
-new(1,0,0,45),Text=al,FontFace=j,TextSize=14,AutoButtonColor=false,Parent=X},{
-BackgroundColor3='Section',TextColor3='Text'})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(0,10),Parent=an})local ao=l.Utils.Make('UIStroke',{
-ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Thickness=1.5,Transparency=0.4,
-Parent=an},{Color='Accent'})local ap=Instance.new('UIScale',an)l:Connect(an.
-MouseEnter,function()l.Utils.TBT(ao,0.25,{Transparency=0,Thickness=2})end)l:
-Connect(an.MouseLeave,function()l.Utils.TBT(ao,0.25,{Transparency=0.4,Thickness=
-1.5})end)l:Connect(an.MouseButton1Click,function()local aq=l.Utils.TBT(ap,0.1,{
-Scale=0.96},Enum.EasingStyle.Sine)aq.Completed:Connect(function()l.Utils.TBT(ap,
-0.2,{Scale=1},Enum.EasingStyle.Bounce)end)pcall(am)end)return an end function aj
-:CreateCopyLink(ak)local al=ak.Name or'Link'local am=ak.Url or''local an=ak.
-NotifyIcon or'10723426722'local ao=ak.NotifyLogo or'72958619361915'local ap=l.
+then return end if S and S.Text~=''then S.Text=''end self.CurrentTab=af.Btn for
+ag,ah in ipairs(self.Tabs)do local X=(ah.Btn==af.Btn)if X then ah.Page.Visible=
+true ah.Page.Position=UDim2.new(0,0,0,25)l.Utils.TBT(ah.Page,0.3,{Position=UDim2
+.new(0,0,0,5)},Enum.EasingStyle.Quint)l.ThemeObjects[ah.Icon]={ImageColor3=
+'Accent'}l.ThemeObjects[ah.Indicator]={BackgroundColor3='Accent'}local Y=ah.
+Indicator:FindFirstChild('DuskShine_Gradient')if Y then Y:Destroy()end ah.
+Indicator.BackgroundColor3=l.CurrentTheme.Accent ah.Icon.ImageColor3=l.
+CurrentTheme.Accent l.Utils.TBT(ah.Icon,0.3,{Size=UDim2.new(1.15,0,1.15,0),
+Rotation=-12},Enum.EasingStyle.Back)l.Utils.TBT(ah.Indicator,0.3,{
+BackgroundTransparency=0})else ah.Page.Visible=false l.ThemeObjects[ah.Icon]={
+ImageColor3='SubText'}l.ThemeObjects[ah.Indicator]={BackgroundColor3='SubText'}
+local Y=ah.Indicator:FindFirstChild('DuskShine_Gradient')if Y then Y:Destroy()
+end ah.Indicator.BackgroundColor3=l.CurrentTheme.SubText ah.Icon.ImageColor3=l.
+CurrentTheme.SubText l.Utils.TBT(ah.Icon,0.2,{Size=UDim2.new(1,0,1,0),Rotation=0
+})l.Utils.TBT(ah.Indicator,0.2,{BackgroundTransparency=1})end end end function r
+:CreateTab(af)af=af or{}local ag=af.Name or'Unknown'local ah=af.Icon or
+'18957829775'local X=Instance.new('ScrollingFrame')X.Size=UDim2.new(1,-4,1,-15)X
+.Position=UDim2.new(0,0,0,5)X.BackgroundTransparency=1 X.BorderSizePixel=0 X.
+ScrollBarThickness=2 X.ScrollBarImageTransparency=0.2 X.Visible=false X.Parent=
+self.PagesContainer X.AutomaticCanvasSize=Enum.AutomaticSize.Y X.CanvasSize=
+UDim2.new(0,0,0,0)l.ThemeObjects[X]={ScrollBarImageColor3='SubText'}X.
+ScrollBarImageColor3=l.CurrentTheme.SubText local Y=Instance.new('UIListLayout',
+X)Y.Padding=UDim.new(0,12)Y.SortOrder=Enum.SortOrder.LayoutOrder local Z=
+Instance.new('UIPadding',X)Z.PaddingTop=UDim.new(0,10)Z.PaddingLeft=UDim.new(0,
+25)Z.PaddingRight=UDim.new(0,25)Z.PaddingBottom=UDim.new(0,15)local _=Instance.
+new('ImageButton',self.TabsContainer)_.Size=UDim2.new(0,32,0,32)_.
+BackgroundTransparency=1 _.AutoButtonColor=false local ai=Instance.new(
+'ImageLabel',_)ai.Size=UDim2.new(1,0,1,0)ai.AnchorPoint=Vector2.new(0.5,0.5)ai.
+Position=UDim2.new(0.5,0,0.5,0)ai.BackgroundTransparency=1 ai.Image=
+'rbxassetid://'..ah l.ThemeObjects[ai]={ImageColor3='SubText'}ai.ImageColor3=l.
+CurrentTheme.SubText local aj=l.Utils.Make('Frame',{Size=UDim2.new(0,4,0.5,0),
+Position=UDim2.new(0,-10,0.5,0),AnchorPoint=Vector2.new(0,0.5),
+BackgroundTransparency=1,Parent=_,BackgroundColor3=l.CurrentTheme.SubText})l.
+ThemeObjects[aj]={BackgroundColor3='SubText'}l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=aj})local ak={Name=ag,Page=X,Btn=_,Icon=ai,
+Indicator=aj,SubPages={}}table.insert(self.Tabs,ak)_.MouseButton1Click:Connect(
+function()if r.CurrentTab==ak.Btn then for al,am in ipairs(ak.SubPages)do if am.
+Close then am.Close()end end else r:SelectTab(ak)end end)function ak:
+CreateButton(al)al=al or{}local am=al.Name or'Button'local an=al.Callback or
+function()end local ao=l.Utils.Make('TextButton',{Size=UDim2.new(1,0,0,45),Text=
+am,FontFace=j,TextSize=14,AutoButtonColor=false,Parent=X},{BackgroundColor3=
+'Section',TextColor3='Text'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,10
+),Parent=ao})local ap=l.Utils.Make('UIStroke',{ApplyStrokeMode=Enum.
+ApplyStrokeMode.Border,Thickness=1.5,Transparency=0.4,Parent=ao},{Color='Accent'
+})local aq=Instance.new('UIScale',ao)l:Connect(ao.MouseEnter,function()l.Utils.
+TBT(ap,0.25,{Transparency=0,Thickness=2})end)l:Connect(ao.MouseLeave,function()l
+.Utils.TBT(ap,0.25,{Transparency=0.4,Thickness=1.5})end)l:Connect(ao.
+MouseButton1Click,function()local ar=l.Utils.TBT(aq,0.1,{Scale=0.96},Enum.
+EasingStyle.Sine)ar.Completed:Connect(function()l.Utils.TBT(aq,0.2,{Scale=1},
+Enum.EasingStyle.Bounce)end)pcall(an)end)return ao end function ak:
+CreateCopyLink(al)local am=al.Name or'Link'local an=al.Url or''local ao=al.
+NotifyIcon or'10723426722'local ap=al.NotifyLogo or'72958619361915'local aq=l.
 Utils.Make('Frame',{Size=UDim2.new(1,0,0,46),Parent=X},{BackgroundColor3=
-'Section'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,8),Parent=ap})local
-aq=l.Utils.Make('UIStroke',{Thickness=1,Parent=ap},{Color='Stroke'})local ar=l.
+'Section'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,8),Parent=aq})local
+ar=l.Utils.Make('UIStroke',{Thickness=1,Parent=aq},{Color='Stroke'})local as=l.
 Utils.Make('TextButton',{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=
-'',Parent=ap})l.Utils.Make('TextLabel',{Text=al,Size=UDim2.new(1,-45,0,16),
+'',Parent=aq})l.Utils.Make('TextLabel',{Text=am,Size=UDim2.new(1,-45,0,16),
 Position=UDim2.new(0,14,0,8),BackgroundTransparency=1,Font=Enum.Font.GothamBold,
-TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,Parent=ap},{TextColor3=
-'Text'})l.Utils.Make('TextLabel',{Text=am,Size=UDim2.new(1,-45,0,14),Position=
+TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,Parent=aq},{TextColor3=
+'Text'})l.Utils.Make('TextLabel',{Text=an,Size=UDim2.new(1,-45,0,14),Position=
 UDim2.new(0,14,0,26),BackgroundTransparency=1,Font=Enum.Font.GothamMedium,
-TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,Parent=ap},{TextColor3=
-'SubText'})local as=l.Utils.Make('ImageLabel',{Size=UDim2.new(0,18,0,18),
+TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,Parent=aq},{TextColor3=
+'SubText'})local at=l.Utils.Make('ImageLabel',{Size=UDim2.new(0,18,0,18),
 Position=UDim2.new(1,-30,0.5,-9),BackgroundTransparency=1,Image=
-'rbxassetid://10827393433',Parent=ap},{ImageColor3='SubText'})l:Connect(ar.
-MouseEnter,function()l.Utils.TBT(aq,0.25,{Color=l.CurrentTheme.Accent})l.Utils.
-TBT(as,0.25,{ImageColor3=l.CurrentTheme.Accent})end)l:Connect(ar.MouseLeave,
-function()l.Utils.TBT(aq,0.25,{Color=l.CurrentTheme.Stroke})l.Utils.TBT(as,0.25,
-{ImageColor3=l.CurrentTheme.SubText})end)l:Connect(ar.MouseButton1Click,function
-()l.Utils.CreateRipple(ap)if setclipboard then pcall(function()setclipboard(am)
-end)if l and l.Notify then l:Notify('Link Copied!','Copied '..al..
-' to clipboard.',3,an,ao)end else if l and l.Notify then l:Notify('Error',
-"Your executor doesn't support clipboard copying.",4)end end end)return ap end
-function aj:CreateToggle(ak)ak=ak or{}local al=ak.Name or'Toggle'local am=ak.
-Description or''local an=ak.Flag or al:gsub('%s+','')local ao=l.Utils.
-GetConfigValue(an,ak.Default or false)local ap=ak.Callback or function()end
-local aq=ak.Settings l.Flags[an]=ao local ar=a.TransparentUI or false local as=l
-.Utils.Make('Frame',{Size=UDim2.new(1,0,0,70),BackgroundTransparency=ar and 0.3
+'rbxassetid://10827393433',Parent=aq},{ImageColor3='SubText'})l:Connect(as.
+MouseEnter,function()l.Utils.TBT(ar,0.25,{Color=l.CurrentTheme.Accent})l.Utils.
+TBT(at,0.25,{ImageColor3=l.CurrentTheme.Accent})end)l:Connect(as.MouseLeave,
+function()l.Utils.TBT(ar,0.25,{Color=l.CurrentTheme.Stroke})l.Utils.TBT(at,0.25,
+{ImageColor3=l.CurrentTheme.SubText})end)l:Connect(as.MouseButton1Click,function
+()l.Utils.CreateRipple(aq)if setclipboard then pcall(function()setclipboard(an)
+end)if l and l.Notify then l:Notify('Link Copied!','Copied '..am..
+' to clipboard.',3,ao,ap)end else if l and l.Notify then l:Notify('Error',
+"Your executor doesn't support clipboard copying.",4)end end end)return aq end
+function ak:CreateToggle(al)al=al or{}local am=al.Name or'Toggle'local an=al.
+Description or''local ao=al.Flag or am:gsub('%s+','')local ap=l.Utils.
+GetConfigValue(ao,al.Default or false)local aq=al.Callback or function()end
+local ar=al.Settings l.Flags[ao]=ap local as=a.TransparentUI or false local at=l
+.Utils.Make('Frame',{Size=UDim2.new(1,0,0,70),BackgroundTransparency=as and 0.3
 or 0,Parent=X},{BackgroundColor3='Section'})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(0,10),Parent=as})if ar then local at=l.Utils.Make(
-'UIStroke',{Thickness=1,Parent=as},{Color='Stroke'})l:Connect(as.MouseEnter,
-function()l.Utils.TBT(at,0.25,{Color=l.CurrentTheme.Accent})end)l:Connect(as.
-MouseLeave,function()l.Utils.TBT(at,0.25,{Color=l.CurrentTheme.Stroke})end)end l
-.Utils.Make('TextLabel',{Text=al,Size=UDim2.new(1,-70,0,20),Position=UDim2.new(0
+CornerRadius=UDim.new(0,10),Parent=at})if as then local au=l.Utils.Make(
+'UIStroke',{Thickness=1,Parent=at},{Color='Stroke'})l:Connect(at.MouseEnter,
+function()l.Utils.TBT(au,0.25,{Color=l.CurrentTheme.Accent})end)l:Connect(at.
+MouseLeave,function()l.Utils.TBT(au,0.25,{Color=l.CurrentTheme.Stroke})end)end l
+.Utils.Make('TextLabel',{Text=am,Size=UDim2.new(1,-70,0,20),Position=UDim2.new(0
 ,20,0,15),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=16,
-TextXAlignment=Enum.TextXAlignment.Left,Parent=as},{TextColor3='Text'})l.Utils.
-Make('TextLabel',{Text=am,Size=UDim2.new(1,-90,0,15),Position=UDim2.new(0,20,0,
+TextXAlignment=Enum.TextXAlignment.Left,Parent=at},{TextColor3='Text'})l.Utils.
+Make('TextLabel',{Text=an,Size=UDim2.new(1,-90,0,15),Position=UDim2.new(0,20,0,
 38),BackgroundTransparency=1,FontFace=j,TextSize=13,TextXAlignment=Enum.
-TextXAlignment.Left,Parent=as},{TextColor3='SubText'})local at=l.Utils.Make(
+TextXAlignment.Left,Parent=at},{TextColor3='SubText'})local au=l.Utils.Make(
 'TextButton',{Text='',Size=UDim2.new(0,48,0,26),AnchorPoint=Vector2.new(1,0.5),
-Position=UDim2.new(1,-20,0.5,0),Parent=as},{BackgroundColor3=ao and'Accent'or
-'ToggleOff'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=at})
-local au=UDim2.new(1,-23,0.5,0)local av=UDim2.new(0,3,0.5,0)local aw=l.Utils.
+Position=UDim2.new(1,-20,0.5,0),Parent=at},{BackgroundColor3=ap and'Accent'or
+'ToggleOff'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=au})
+local av=UDim2.new(1,-23,0.5,0)local aw=UDim2.new(0,3,0.5,0)local ax=l.Utils.
 Make('Frame',{Size=UDim2.new(0,20,0,20),AnchorPoint=Vector2.new(0,0.5),Position=
-ao and au or av,Parent=at},{BackgroundColor3='Knob'})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(1,0),Parent=aw})if aq then local ax=l.Utils.Make(
+ap and av or aw,Parent=au},{BackgroundColor3='Knob'})l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=ax})if ar then local ay=l.Utils.Make(
 'ImageButton',{Size=UDim2.new(0,20,0,20),AnchorPoint=Vector2.new(1,0.5),Position
 =UDim2.new(1,-80,0.5,0),BackgroundTransparency=1,Image='rbxassetid://7734053495'
-,Parent=as})l.ThemeObjects[ax]={ImageColor3='SubText'}ax.ImageColor3=l.
-CurrentTheme.SubText local ay=Instance.new('UIScale',ax)l:Connect(ax.MouseEnter,
-function()l.Utils.TBT(ay,0.2,{Scale=1.15})l.Utils.TBT(ax,0.2,{ImageColor3=l.
-CurrentTheme.Accent})end)l:Connect(ax.MouseLeave,function()l.Utils.TBT(ay,0.2,{
-Scale=1})l.Utils.TBT(ax,0.2,{ImageColor3=l.CurrentTheme.SubText})end)l:Connect(
-ax.MouseButton1Click,function()l.Utils.CreateRipple(ax)local az=l.Utils.TBT(ay,
-0.1,{Scale=0.85})az.Completed:Connect(function()l.Utils.TBT(ay,0.2,{Scale=1},
-Enum.EasingStyle.Bounce)end)pcall(aq)end)end local function ax(ay)if l.Flags[an]
-==ay then return end l.Flags[an]=ay l.ThemeObjects[at]['BackgroundColor3']=ay
-and'Accent'or'ToggleOff'local az=ay and l.CurrentTheme.Accent or l.CurrentTheme.
-ToggleOff l.Utils.TBT(at,0.25,{BackgroundColor3=az})l.Utils.TBT(aw,0.25,{
-Position=ay and au or av})if ay then l.Utils.ApplyGradient(at,l.CurrentTheme.
-Accent)else local aA=at:FindFirstChild('DuskShine_Gradient')if aA then aA:
-Destroy()end end pcall(ap,ay)end l.ConfigUpdaters[an]=function(ay)ax(ay)end l:
-Connect(at.MouseButton1Click,function()ax(not l.Flags[an])end)task.spawn(
-function()pcall(ap,l.Flags[an])end)return{Container=as,SetState=ax,GetValue=
-function()return l.Flags[an]end}end function aj:CreateSubPage(ak)ak=ak or{}local
-al=ak.Name or'Sub Page'local am=l.Utils.Make('Frame',{Name='CustomSubPage_'..al:
+,Parent=at})l.ThemeObjects[ay]={ImageColor3='SubText'}ay.ImageColor3=l.
+CurrentTheme.SubText local az=Instance.new('UIScale',ay)l:Connect(ay.MouseEnter,
+function()l.Utils.TBT(az,0.2,{Scale=1.15})l.Utils.TBT(ay,0.2,{ImageColor3=l.
+CurrentTheme.Accent})end)l:Connect(ay.MouseLeave,function()l.Utils.TBT(az,0.2,{
+Scale=1})l.Utils.TBT(ay,0.2,{ImageColor3=l.CurrentTheme.SubText})end)l:Connect(
+ay.MouseButton1Click,function()l.Utils.CreateRipple(ay)local aA=l.Utils.TBT(az,
+0.1,{Scale=0.85})aA.Completed:Connect(function()l.Utils.TBT(az,0.2,{Scale=1},
+Enum.EasingStyle.Bounce)end)pcall(ar)end)end local function ay(az)if l.Flags[ao]
+==az then return end l.Flags[ao]=az l.ThemeObjects[au]['BackgroundColor3']=az
+and'Accent'or'ToggleOff'local aA=az and l.CurrentTheme.Accent or l.CurrentTheme.
+ToggleOff l.Utils.TBT(au,0.25,{BackgroundColor3=aA})l.Utils.TBT(ax,0.25,{
+Position=az and av or aw})if az then l.Utils.ApplyGradient(au,l.CurrentTheme.
+Accent)else local aB=au:FindFirstChild('DuskShine_Gradient')if aB then aB:
+Destroy()end end pcall(aq,az)end l.ConfigUpdaters[ao]=function(az)ay(az)end l:
+Connect(au.MouseButton1Click,function()ay(not l.Flags[ao])end)task.spawn(
+function()pcall(aq,l.Flags[ao])end)return{Container=at,SetState=ay,GetValue=
+function()return l.Flags[ao]end}end function ak:CreateSubPage(al)al=al or{}local
+am=al.Name or'Sub Page'local an=l.Utils.Make('Frame',{Name='CustomSubPage_'..am:
 gsub('%s+',''),Size=UDim2.new(1,0,1,0),Position=UDim2.new(0,0,0,0),
 BackgroundTransparency=1,BorderSizePixel=0,Visible=false,ZIndex=100,Parent=X})
-local an=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,40),BackgroundTransparency=1
-,Parent=am})local ao=l.Utils.Make('TextButton',{Text='\u{2796}',Size=UDim2.new(0
+local ao=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,40),BackgroundTransparency=1
+,Parent=an})local ap=l.Utils.Make('TextButton',{Text='\u{2796}',Size=UDim2.new(0
 ,34,0,34),Position=UDim2.new(1,-10,0,10),AnchorPoint=Vector2.new(1,0),Font=Enum.
-Font.GothamBold,TextSize=14,Parent=an},{BackgroundColor3='Section',TextColor3=
-'SubText'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,6),Parent=ao})l.
-Utils.Make('UIStroke',{Parent=ao},{Color='Stroke'})l:Connect(ao.MouseEnter,
-function()ao.BackgroundColor3=l.CurrentTheme.Stroke end)l:Connect(ao.MouseLeave,
-function()ao.BackgroundColor3=l.CurrentTheme.Section end)l.Utils.Make(
-'TextLabel',{Text=al,Size=UDim2.new(1,-60,0,20),Position=UDim2.new(0,15,0,17),
+Font.GothamBold,TextSize=14,Parent=ao},{BackgroundColor3='Section',TextColor3=
+'SubText'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,6),Parent=ap})l.
+Utils.Make('UIStroke',{Parent=ap},{Color='Stroke'})l:Connect(ap.MouseEnter,
+function()ap.BackgroundColor3=l.CurrentTheme.Stroke end)l:Connect(ap.MouseLeave,
+function()ap.BackgroundColor3=l.CurrentTheme.Section end)l.Utils.Make(
+'TextLabel',{Text=am,Size=UDim2.new(1,-60,0,20),Position=UDim2.new(0,15,0,17),
 BackgroundTransparency=1,Font=Enum.Font.GothamBlack,TextSize=16,TextXAlignment=
-Enum.TextXAlignment.Left,Parent=am},{TextColor3='Text'})local ap=l.Utils.Make(
+Enum.TextXAlignment.Left,Parent=an},{TextColor3='Text'})local aq=l.Utils.Make(
 'ScrollingFrame',{Size=UDim2.new(1,0,1,-50),Position=UDim2.new(0,0,0,50),
 BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=2,
-AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(0,0,0,0),Parent=am
+AutomaticCanvasSize=Enum.AutomaticSize.Y,CanvasSize=UDim2.new(0,0,0,0),Parent=an
 },{ScrollBarImageColor3='SubText'})l.Utils.Make('UIListLayout',{Padding=UDim.
-new(0,12),SortOrder=Enum.SortOrder.LayoutOrder,Parent=ap})l.Utils.Make(
+new(0,12),SortOrder=Enum.SortOrder.LayoutOrder,Parent=aq})l.Utils.Make(
 'UIPadding',{PaddingTop=UDim.new(0,5),PaddingLeft=UDim.new(0,12),PaddingRight=
-UDim.new(0,12),PaddingBottom=UDim.new(0,15),Parent=ap})local aq={}local ar=
-Vector2.new(0,0)local function as()if not am.Visible then return end am.Visible=
-false for at,au in ipairs(aq)do if au then au.Visible=true end end aq={}X.
-ScrollingEnabled=true X.CanvasPosition=ar end l:Connect(ao.MouseButton1Click,as)
+UDim.new(0,12),PaddingBottom=UDim.new(0,15),Parent=aq})local ar={}local as=
+Vector2.new(0,0)local function at()if not an.Visible then return end an.Visible=
+false for au,av in ipairs(ar)do if av then av.Visible=true end end ar={}X.
+ScrollingEnabled=true X.CanvasPosition=as end l:Connect(ap.MouseButton1Click,at)
 l:Connect(X:GetPropertyChangedSignal('Visible'),function()if not X.Visible and
-am.Visible then am.Visible=false for at,au in ipairs(aq)do if au then au.Visible
-=true end end aq={}X.ScrollingEnabled=true X.CanvasPosition=ar end end)local 
-function at()if am.Visible then return end aq={}for au,av in ipairs(X:
-GetChildren())do if av:IsA('GuiObject')and av.Visible and av~=am and not av:IsA(
-'UIListLayout')and not av:IsA('UIPadding')then table.insert(aq,av)av.Visible=
-false end end ar=X.CanvasPosition X.ScrollingEnabled=false X.CanvasPosition=
-Vector2.new(0,0)am.Visible=true end local au={Container=ap,Open=at,Close=as}
-table.insert(aj.SubPages,au)return au end function aj:CreateSlider(ak)ak=ak or{}
-local al=ak.Name or'Slider'local am=ak.Min or 0 local an=ak.Max or 100 local ao=
-ak.Flag or al:gsub('%s+','')local ap=l.Utils.GetConfigValue(ao,ak.Default or am)
-local aq=ak.Callback or function()end l.Flags[ao]=ap local ar=l.Utils.Make(
+an.Visible then an.Visible=false for au,av in ipairs(ar)do if av then av.Visible
+=true end end ar={}X.ScrollingEnabled=true X.CanvasPosition=as end end)local 
+function au()if an.Visible then return end ar={}for av,aw in ipairs(X:
+GetChildren())do if aw:IsA('GuiObject')and aw.Visible and aw~=an and not aw:IsA(
+'UIListLayout')and not aw:IsA('UIPadding')then table.insert(ar,aw)aw.Visible=
+false end end as=X.CanvasPosition X.ScrollingEnabled=false X.CanvasPosition=
+Vector2.new(0,0)an.Visible=true end local av={Container=aq,Open=au,Close=at}
+table.insert(ak.SubPages,av)return av end function ak:CreateSlider(al)al=al or{}
+local am=al.Name or'Slider'local an=al.Min or 0 local ao=al.Max or 100 local ap=
+al.Flag or am:gsub('%s+','')local aq=l.Utils.GetConfigValue(ap,al.Default or an)
+local ar=al.Callback or function()end l.Flags[ap]=aq local as=l.Utils.Make(
 'Frame',{Size=UDim2.new(1,0,0,60),Parent=X},{BackgroundColor3='Section'})l.Utils
-.Make('UICorner',{CornerRadius=UDim.new(0,10),Parent=ar})l.Utils.Make(
-'TextLabel',{Text=al,Size=UDim2.new(1,-100,0,20),Position=UDim2.new(0,15,0,10),
+.Make('UICorner',{CornerRadius=UDim.new(0,10),Parent=as})l.Utils.Make(
+'TextLabel',{Text=am,Size=UDim2.new(1,-100,0,20),Position=UDim2.new(0,15,0,10),
 BackgroundTransparency=1,FontFace=j,TextSize=14,TextXAlignment=Enum.
-TextXAlignment.Left,Parent=ar},{TextColor3='Text'})local as=l.Utils.Make('Frame'
-,{Size=UDim2.new(0,45,0,22),Position=UDim2.new(1,-60,0,9),Parent=ar},{
+TextXAlignment.Left,Parent=as},{TextColor3='Text'})local at=l.Utils.Make('Frame'
+,{Size=UDim2.new(0,45,0,22),Position=UDim2.new(1,-60,0,9),Parent=as},{
 BackgroundColor3='Sidebar'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,6),
-Parent=as})l.Utils.Make('UIStroke',{Parent=as},{Color='Stroke'})local at=l.Utils
-.Make('TextBox',{Text=tostring(ap),Size=UDim2.new(1,0,1,0),
-BackgroundTransparency=1,FontFace=j,TextSize=13,ClearTextOnFocus=false,Parent=as
-},{TextColor3='Text'})local au=l.Utils.Make('Frame',{Size=UDim2.new(1,-30,0,6),
-Position=UDim2.new(0,15,0,40),Parent=ar},{BackgroundColor3='Sidebar'})l.Utils.
-Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=au})local av=math.clamp((ap-
-am)/(an-am),0,1)local aw=l.Utils.Make('Frame',{Size=UDim2.new(av,0,1,0),Parent=
-au},{BackgroundColor3='Accent'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1
-,0),Parent=aw})local ax=l.Utils.Make('TextButton',{Size=UDim2.new(1,0,1,20),
+Parent=at})l.Utils.Make('UIStroke',{Parent=at},{Color='Stroke'})local au=l.Utils
+.Make('TextBox',{Text=tostring(aq),Size=UDim2.new(1,0,1,0),
+BackgroundTransparency=1,FontFace=j,TextSize=13,ClearTextOnFocus=false,Parent=at
+},{TextColor3='Text'})local av=l.Utils.Make('Frame',{Size=UDim2.new(1,-30,0,6),
+Position=UDim2.new(0,15,0,40),Parent=as},{BackgroundColor3='Sidebar'})l.Utils.
+Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=av})local aw=math.clamp((aq-
+an)/(ao-an),0,1)local ax=l.Utils.Make('Frame',{Size=UDim2.new(aw,0,1,0),Parent=
+av},{BackgroundColor3='Accent'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1
+,0),Parent=ax})local ay=l.Utils.Make('TextButton',{Size=UDim2.new(1,0,1,20),
 Position=UDim2.new(0,0,0.5,0),AnchorPoint=Vector2.new(0,0.5),
-BackgroundTransparency=1,Text='',Parent=au})local ay=false local function az(aA)
-aA=math.clamp(aA,am,an)l.Flags[ao]=aA at.Text=tostring(aA)aw.Size=UDim2.new((aA-
-am)/(an-am),0,1,0)pcall(aq,aA)end local function aA(aB)local aC=UDim2.new(math.
-clamp((aB.Position.X-au.AbsolutePosition.X)/au.AbsoluteSize.X,0,1),0,1,0)aw.Size
-=aC local aD=math.floor(am+((an-am)*aC.X.Scale))if l.Flags[ao]~=aD then l.Flags[
-ao]=aD at.Text=tostring(aD)pcall(aq,aD)end end l:Connect(ax.InputBegan,function(
-aB)if aB.UserInputType==Enum.UserInputType.MouseButton1 or aB.UserInputType==
-Enum.UserInputType.Touch then ay=true aA(aB)end end)l:Connect(c.InputEnded,
-function(aB)if aB.UserInputType==Enum.UserInputType.MouseButton1 or aB.
-UserInputType==Enum.UserInputType.Touch then ay=false end end)l:Connect(c.
-InputChanged,function(aB)if ay and(aB.UserInputType==Enum.UserInputType.
-MouseMovement or aB.UserInputType==Enum.UserInputType.Touch)then aA(aB)end end)
-at.FocusLost:Connect(function()local aB=tonumber(at.Text:match('%d+'))if aB then
-az(aB)else at.Text=tostring(l.Flags[ao])end end)l.ConfigUpdaters[ao]=az return{
-SetValue=az,GetValue=function()return l.Flags[ao]end}end function aj:
-CreateDropdown(ak)ak=ak or{}local al=ak.Name or'Dropdown'local am=ak.Options or{
-}local an=ak.Flag or al:gsub('%s+','')local ao=l.Utils.GetConfigValue(an,ak.
-Default or am[1]or'Select...')local ap=ak.Callback or function()end l.Flags[an]=
-ao local aq=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,40),
-BackgroundTransparency=1,Parent=X})l.Utils.Make('TextLabel',{Text=al,Size=UDim2.
+BackgroundTransparency=1,Text='',Parent=av})local az=false local function aA(aB)
+aB=math.clamp(aB,an,ao)l.Flags[ap]=aB au.Text=tostring(aB)ax.Size=UDim2.new((aB-
+an)/(ao-an),0,1,0)pcall(ar,aB)end local function aB(aC)local aD=UDim2.new(math.
+clamp((aC.Position.X-av.AbsolutePosition.X)/av.AbsoluteSize.X,0,1),0,1,0)ax.Size
+=aD local aE=math.floor(an+((ao-an)*aD.X.Scale))if l.Flags[ap]~=aE then l.Flags[
+ap]=aE au.Text=tostring(aE)pcall(ar,aE)end end l:Connect(ay.InputBegan,function(
+aC)if aC.UserInputType==Enum.UserInputType.MouseButton1 or aC.UserInputType==
+Enum.UserInputType.Touch then az=true aB(aC)end end)l:Connect(c.InputEnded,
+function(aC)if aC.UserInputType==Enum.UserInputType.MouseButton1 or aC.
+UserInputType==Enum.UserInputType.Touch then az=false end end)l:Connect(c.
+InputChanged,function(aC)if az and(aC.UserInputType==Enum.UserInputType.
+MouseMovement or aC.UserInputType==Enum.UserInputType.Touch)then aB(aC)end end)
+au.FocusLost:Connect(function()local aC=tonumber(au.Text:match('%d+'))if aC then
+aA(aC)else au.Text=tostring(l.Flags[ap])end end)l.ConfigUpdaters[ap]=aA return{
+SetValue=aA,GetValue=function()return l.Flags[ap]end}end function ak:
+CreateDropdown(al)al=al or{}local am=al.Name or'Dropdown'local an=al.Options or{
+}local ao=al.Flag or am:gsub('%s+','')local ap=l.Utils.GetConfigValue(ao,al.
+Default or an[1]or'Select...')local aq=al.Callback or function()end l.Flags[ao]=
+ap local ar=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,40),
+BackgroundTransparency=1,Parent=X})l.Utils.Make('TextLabel',{Text=am,Size=UDim2.
 new(0.5,0,1,0),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=13,
-TextXAlignment=Enum.TextXAlignment.Left,Parent=aq},{TextColor3='Text'})local ar=
-l.Utils.Make('TextButton',{Text=tostring(ao),Size=UDim2.new(0.48,0,0,30),
-Position=UDim2.new(0.52,0,0.5,-15),Font=Enum.Font.Gotham,TextSize=12,Parent=aq},
+TextXAlignment=Enum.TextXAlignment.Left,Parent=ar},{TextColor3='Text'})local as=
+l.Utils.Make('TextButton',{Text=tostring(ap),Size=UDim2.new(0.48,0,0,30),
+Position=UDim2.new(0.52,0,0.5,-15),Font=Enum.Font.Gotham,TextSize=12,Parent=ar},
 {BackgroundColor3='Sidebar',TextColor3='Text'})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(0,6),Parent=ar})l.Utils.Make('UIStroke',{Parent=ar},{Color
-='Stroke'})local as=l.Utils.Make('ScrollingFrame',{Size=UDim2.new(0.48,0,0,0),
+CornerRadius=UDim.new(0,6),Parent=as})l.Utils.Make('UIStroke',{Parent=as},{Color
+='Stroke'})local at=l.Utils.Make('ScrollingFrame',{Size=UDim2.new(0.48,0,0,0),
 Position=UDim2.new(0.52,0,0.5,18),ZIndex=15,ScrollBarThickness=2,Visible=false,
-Parent=aq},{BackgroundColor3='Section'})l.Utils.Make('UICorner',{CornerRadius=
-UDim.new(0,6),Parent=as})l.Utils.Make('UIStroke',{Parent=as},{Color='Stroke'})
-local at=false local function au()at=false as.Visible=false as.Size=UDim2.new(
-0.48,0,0,0)end local function av(aw)am=aw or am for ax,ay in ipairs(as:
-GetChildren())do if ay:IsA('TextButton')then ay:Destroy()end end local ax=0 for
-ay,az in ipairs(am)do local aA=l.Utils.Make('TextButton',{Text=tostring(az),Size
-=UDim2.new(1,0,0,25),Position=UDim2.new(0,0,0,ax),BackgroundTransparency=1,Font=
-Enum.Font.Gotham,TextSize=12,ZIndex=16,Parent=as},{TextColor3='SubText'})l:
-Connect(aA.MouseButton1Click,function()ar.Text=tostring(az)l.Flags[an]=az au()
-pcall(ap,az)end)ax=ax+25 end as.CanvasSize=UDim2.new(0,0,0,ax)if at then as.Size
-=UDim2.new(0.48,0,0,math.min(ax,150))end end l:Connect(ar.MouseButton1Click,
-function()at=not at if at then av()as.Visible=true as.Size=UDim2.new(0.48,0,0,
-math.min(as.CanvasSize.Y.Offset,150))else au()end end)av()local function aw(ax)
-ar.Text=tostring(ax)l.Flags[an]=ax pcall(ap,ax)end l.ConfigUpdaters[an]=aw
-return{SetValue=aw,Refresh=av,GetValue=function()return l.Flags[an]end}end
-function aj:CreateKeybind(ak)ak=ak or{}local al=ak.Name or'Keybind'local am=ak.
-Flag or al:gsub('%s+','')local an=l.Utils.GetConfigValue(am,ak.Default or Enum.
-KeyCode.Unknown)local ao=ak.Callback or function()end l.Flags[am]=an local ap=l.
+Parent=ar},{BackgroundColor3='Section'})l.Utils.Make('UICorner',{CornerRadius=
+UDim.new(0,6),Parent=at})l.Utils.Make('UIStroke',{Parent=at},{Color='Stroke'})
+local au=false local function av()au=false at.Visible=false at.Size=UDim2.new(
+0.48,0,0,0)end local function aw(ax)an=ax or an for ay,az in ipairs(at:
+GetChildren())do if az:IsA('TextButton')then az:Destroy()end end local ay=0 for
+az,aA in ipairs(an)do local aB=l.Utils.Make('TextButton',{Text=tostring(aA),Size
+=UDim2.new(1,0,0,25),Position=UDim2.new(0,0,0,ay),BackgroundTransparency=1,Font=
+Enum.Font.Gotham,TextSize=12,ZIndex=16,Parent=at},{TextColor3='SubText'})l:
+Connect(aB.MouseButton1Click,function()as.Text=tostring(aA)l.Flags[ao]=aA av()
+pcall(aq,aA)end)ay=ay+25 end at.CanvasSize=UDim2.new(0,0,0,ay)if au then at.Size
+=UDim2.new(0.48,0,0,math.min(ay,150))end end l:Connect(as.MouseButton1Click,
+function()au=not au if au then aw()at.Visible=true at.Size=UDim2.new(0.48,0,0,
+math.min(at.CanvasSize.Y.Offset,150))else av()end end)aw()local function ax(ay)
+as.Text=tostring(ay)l.Flags[ao]=ay pcall(aq,ay)end l.ConfigUpdaters[ao]=ax
+return{SetValue=ax,Refresh=aw,GetValue=function()return l.Flags[ao]end}end
+function ak:CreateKeybind(al)al=al or{}local am=al.Name or'Keybind'local an=al.
+Flag or am:gsub('%s+','')local ao=l.Utils.GetConfigValue(an,al.Default or Enum.
+KeyCode.Unknown)local ap=al.Callback or function()end l.Flags[an]=ao local aq=l.
 Utils.Make('Frame',{Size=UDim2.new(1,0,0,60),Parent=X},{BackgroundColor3=
-'Section'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,10),Parent=ap})l.
-Utils.Make('TextLabel',{Text=al,Size=UDim2.new(1,-100,0,20),Position=UDim2.new(0
+'Section'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,10),Parent=aq})l.
+Utils.Make('TextLabel',{Text=am,Size=UDim2.new(1,-100,0,20),Position=UDim2.new(0
 ,15,0.5,-10),BackgroundTransparency=1,FontFace=j,TextSize=14,TextXAlignment=Enum
-.TextXAlignment.Left,Parent=ap},{TextColor3='Text'})local aq=l.Utils.Make(
+.TextXAlignment.Left,Parent=aq},{TextColor3='Text'})local ar=l.Utils.Make(
 'TextButton',{Size=UDim2.new(0,80,0,34),AnchorPoint=Vector2.new(1,0.5),Position=
-UDim2.new(1,-15,0.5,0),FontFace=j,TextSize=13,AutoButtonColor=false,Text=an.Name
-or'None',Parent=ap},{BackgroundColor3='Sidebar',TextColor3='SubText'})l.Utils.
-Make('UICorner',{CornerRadius=UDim.new(0,8),Parent=aq})l.Utils.Make('UIStroke',{
-Thickness=1,Parent=aq},{Color='Stroke'})local ar=false local as l:Connect(aq.
-MouseButton1Click,function()if ar then return end ar=true aq.Text='...'l.Utils.
-TBT(aq,0.2,{TextColor3=l.CurrentTheme.Accent})as=c.InputBegan:Connect(function(
-at)local au=at.UserInputType==Enum.UserInputType.Keyboard local av=at.
-UserInputType==Enum.UserInputType.MouseButton1 or at.UserInputType==Enum.
-UserInputType.MouseButton2 or at.UserInputType==Enum.UserInputType.MouseButton3
-if au or av then local aw=au and at.KeyCode or at.UserInputType if aw==Enum.
-KeyCode.Escape then aw=Enum.KeyCode.Unknown end l.Flags[am]=aw aq.Text=aw.Name
-ar=false l.Utils.TBT(aq,0.2,{TextColor3=l.CurrentTheme.SubText})pcall(ao,aw)if
-as then as:Disconnect()end end end)end)local function at(au)l.Flags[am]=au aq.
-Text=au and au.Name or'None'pcall(ao,au)end l.ConfigUpdaters[am]=at return{
-SetValue=at,GetValue=function()return l.Flags[am]end}end function aj:
-CreateUIXPanel(ak)ak=ak or{}local al=ak.Min or 25 local am=ak.Max or 175 local
-an=ak.ScaleFlag or'UIScaleSize'local ao=l.Utils.GetConfigValue(an,ak.
-DefaultScale or 125)local ap=ak.ScaleCallback or function()end local aq=ak.
-ColorFlag or'ThemeAccent'local ar=l.Utils.GetConfigValue(aq,ak.DefaultColor or
-Color3.new(1,1,1))local as=ak.ColorCallback or function()end l.Flags[an]=ao l.
-Flags[aq]=ar local at=a.TransparentUI or false local au=l.Utils.Make('Frame',{
-Size=UDim2.new(1,0,0,95),BackgroundTransparency=at and 0.3 or 0,Parent=X},{
+UDim2.new(1,-15,0.5,0),FontFace=j,TextSize=13,AutoButtonColor=false,Text=ao.Name
+or'None',Parent=aq},{BackgroundColor3='Sidebar',TextColor3='SubText'})l.Utils.
+Make('UICorner',{CornerRadius=UDim.new(0,8),Parent=ar})l.Utils.Make('UIStroke',{
+Thickness=1,Parent=ar},{Color='Stroke'})local as=false local at l:Connect(ar.
+MouseButton1Click,function()if as then return end as=true ar.Text='...'l.Utils.
+TBT(ar,0.2,{TextColor3=l.CurrentTheme.Accent})at=c.InputBegan:Connect(function(
+au)local av=au.UserInputType==Enum.UserInputType.Keyboard local aw=au.
+UserInputType==Enum.UserInputType.MouseButton1 or au.UserInputType==Enum.
+UserInputType.MouseButton2 or au.UserInputType==Enum.UserInputType.MouseButton3
+if av or aw then local ax=av and au.KeyCode or au.UserInputType if ax==Enum.
+KeyCode.Escape then ax=Enum.KeyCode.Unknown end l.Flags[an]=ax ar.Text=ax.Name
+as=false l.Utils.TBT(ar,0.2,{TextColor3=l.CurrentTheme.SubText})pcall(ap,ax)if
+at then at:Disconnect()end end end)end)local function au(av)l.Flags[an]=av ar.
+Text=av and av.Name or'None'pcall(ap,av)end l.ConfigUpdaters[an]=au return{
+SetValue=au,GetValue=function()return l.Flags[an]end}end function ak:
+CreateUIXPanel(al)al=al or{}local am=al.Min or 25 local an=al.Max or 175 local
+ao=al.ScaleFlag or'UIScaleSize'local ap=l.Utils.GetConfigValue(ao,al.
+DefaultScale or 100)local aq=al.ScaleCallback or function()end local ar=al.
+ColorFlag or'ThemeAccent'local as=l.Utils.GetConfigValue(ar,al.DefaultColor or
+Color3.new(1,1,1))local at=al.ColorCallback or function()end l.Flags[ao]=ap l.
+Flags[ar]=as local au=a.TransparentUI or false local av=l.Utils.Make('Frame',{
+Size=UDim2.new(1,0,0,95),BackgroundTransparency=au and 0.3 or 0,Parent=X},{
 BackgroundColor3='Section'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,10)
-,Parent=au})if at then local av=l.Utils.Make('UIStroke',{Thickness=1,Parent=au},
-{Color='Stroke'})l:Connect(au.MouseEnter,function()l.Utils.TBT(av,0.25,{Color=l.
-CurrentTheme.Accent})end)l:Connect(au.MouseLeave,function()l.Utils.TBT(av,0.25,{
+,Parent=av})if au then local aw=l.Utils.Make('UIStroke',{Thickness=1,Parent=av},
+{Color='Stroke'})l:Connect(av.MouseEnter,function()l.Utils.TBT(aw,0.25,{Color=l.
+CurrentTheme.Accent})end)l:Connect(av.MouseLeave,function()l.Utils.TBT(aw,0.25,{
 Color=l.CurrentTheme.Stroke})end)end l.Utils.Make('TextLabel',{Text='SCALE',Size
 =UDim2.new(0,50,0,20),Position=UDim2.new(0,15,0,15),BackgroundTransparency=1,
 Font=Enum.Font.GothamBlack,TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,
-Parent=au},{TextColor3='SubText'})local av=l.Utils.Make('Frame',{Size=UDim2.new(
-0,45,0,22),Position=UDim2.new(1,-60,0,14),Parent=au},{BackgroundColor3='Sidebar'
-})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,6),Parent=av})l.Utils.Make(
-'UIStroke',{Parent=av},{Color='Stroke'})local aw=l.Utils.Make('TextBox',{Text=
-tostring(ao),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Font=Enum.Font.
-GothamBold,TextSize=12,ClearTextOnFocus=false,Parent=av},{TextColor3='Text'})
-local ax=l.Utils.Make('Frame',{Size=UDim2.new(1,-150,0,6),Position=UDim2.new(0,
-75,0,22),Parent=au},{BackgroundColor3='Sidebar'})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(1,0),Parent=ax})local ay=math.clamp((ao-al)/(am-al),0,1)
-local az=l.Utils.Make('Frame',{Size=UDim2.new(ay,0,1,0),Parent=ax},{
+Parent=av},{TextColor3='SubText'})local aw=l.Utils.Make('Frame',{Size=UDim2.new(
+0,45,0,22),Position=UDim2.new(1,-60,0,14),Parent=av},{BackgroundColor3='Sidebar'
+})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,6),Parent=aw})l.Utils.Make(
+'UIStroke',{Parent=aw},{Color='Stroke'})local ax=l.Utils.Make('TextBox',{Text=
+tostring(ap),Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Font=Enum.Font.
+GothamBold,TextSize=12,ClearTextOnFocus=false,Parent=aw},{TextColor3='Text'})
+local ay=l.Utils.Make('Frame',{Size=UDim2.new(1,-150,0,6),Position=UDim2.new(0,
+75,0,22),Parent=av},{BackgroundColor3='Sidebar'})l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=ay})local az=math.clamp((ap-am)/(an-am),0,1)
+local aA=l.Utils.Make('Frame',{Size=UDim2.new(az,0,1,0),Parent=ay},{
 BackgroundColor3='Accent'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),
-Parent=az})local aA=l.Utils.Make('Frame',{Size=UDim2.new(0,14,0,14),Position=
-UDim2.new(ay,0,0.5,0),AnchorPoint=Vector2.new(0.5,0.5),Parent=ax},{
+Parent=aA})local aB=l.Utils.Make('Frame',{Size=UDim2.new(0,14,0,14),Position=
+UDim2.new(az,0,0.5,0),AnchorPoint=Vector2.new(0.5,0.5),Parent=ay},{
 BackgroundColor3='Text'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),
-Parent=aA})local aB=l.Utils.Make('TextButton',{Size=UDim2.new(1,0,1,24),Position
+Parent=aB})local aC=l.Utils.Make('TextButton',{Size=UDim2.new(1,0,1,24),Position
 =UDim2.new(0,0,0.5,0),AnchorPoint=Vector2.new(0,0.5),BackgroundTransparency=1,
-Text='',Parent=ax})l.Utils.Make('TextLabel',{Text='COLOR',Size=UDim2.new(0,50,0,
+Text='',Parent=ay})l.Utils.Make('TextLabel',{Text='COLOR',Size=UDim2.new(0,50,0,
 20),Position=UDim2.new(0,15,0,57),BackgroundTransparency=1,Font=Enum.Font.
-GothamBlack,TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,Parent=au},{
-TextColor3='SubText'})local aC=l.Utils.Make('Frame',{Size=UDim2.new(0,45,0,20),
-Position=UDim2.new(1,-60,0,57),BackgroundColor3=ar,Parent=au})l.Utils.Make(
-'UICorner',{CornerRadius=UDim.new(0,6),Parent=aC})l.Utils.Make('UIStroke',{Color
-=Color3.new(0,0,0),Thickness=1,Parent=aC})local aD=l.Utils.Make('ImageButton',{
+GothamBlack,TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,Parent=av},{
+TextColor3='SubText'})local aD=l.Utils.Make('Frame',{Size=UDim2.new(0,45,0,20),
+Position=UDim2.new(1,-60,0,57),BackgroundColor3=as,Parent=av})l.Utils.Make(
+'UICorner',{CornerRadius=UDim.new(0,6),Parent=aD})l.Utils.Make('UIStroke',{Color
+=Color3.new(0,0,0),Thickness=1,Parent=aD})local aE=l.Utils.Make('ImageButton',{
 Size=UDim2.new(1,-150,0,12),Position=UDim2.new(0,75,0,61),BackgroundColor3=
-Color3.new(1,1,1),AutoButtonColor=false,Parent=au})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(0,4),Parent=aD})local aE=Instance.new('UIGradient')aE.
+Color3.new(1,1,1),AutoButtonColor=false,Parent=av})l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(0,4),Parent=aE})local aF=Instance.new('UIGradient')aF.
 Color=ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(255,0,0)),
 ColorSequenceKeypoint.new(0.17,Color3.fromRGB(255,255,0)),ColorSequenceKeypoint.
 new(0.33,Color3.fromRGB(0,255,0)),ColorSequenceKeypoint.new(0.5,Color3.fromRGB(0
 ,255,255)),ColorSequenceKeypoint.new(0.67,Color3.fromRGB(0,0,255)),
 ColorSequenceKeypoint.new(0.83,Color3.fromRGB(255,0,255)),ColorSequenceKeypoint.
-new(1,Color3.fromRGB(255,0,0))}aE.Parent=aD local aF,aG,aH=ar:ToHSV()local aI=l.
-Utils.Make('Frame',{Size=UDim2.new(0,4,1,6),Position=UDim2.new(aF,0,0.5,0),
+new(1,Color3.fromRGB(255,0,0))}aF.Parent=aE local aG,aH,aI=as:ToHSV()local aJ=l.
+Utils.Make('Frame',{Size=UDim2.new(0,4,1,6),Position=UDim2.new(aG,0,0.5,0),
 AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3=Color3.new(1,1,1),BorderColor3
-=Color3.new(0,0,0),BorderSizePixel=1,Parent=aD})local aJ=false local function aK
-(aL)aL=math.clamp(aL,al,am)aw.Text=tostring(aL)local aM=(aL-al)/(am-al)l.Utils.
-TBT(az,0.1,{Size=UDim2.new(aM,0,1,0)})l.Utils.TBT(aA,0.1,{Position=UDim2.new(aM,
-0,0.5,0)})if l.Flags[an]~=aL then l.Flags[an]=aL if l.UpdateScale then l:
-UpdateScale(aL)end pcall(ap,aL)end end local function aL(aM)if ax and ax.
-AbsoluteSize.X>0 then local aN=math.clamp((aM.Position.X-ax.AbsolutePosition.X)/
-ax.AbsoluteSize.X,0,1)local aO=math.floor(al+((am-al)*aN))aK(aO)end end l:
-Connect(aB.InputBegan,function(aM)if aM.UserInputType==Enum.UserInputType.
-MouseButton1 or aM.UserInputType==Enum.UserInputType.Touch then aJ=true aL(aM)
-end end)l:Connect(c.InputEnded,function(aM)if aM.UserInputType==Enum.
-UserInputType.MouseButton1 or aM.UserInputType==Enum.UserInputType.Touch then aJ
-=false end end)l:Connect(c.InputChanged,function(aM)if aJ and(aM.UserInputType==
-Enum.UserInputType.MouseMovement or aM.UserInputType==Enum.UserInputType.Touch)
-then aL(aM)end end)aw.FocusLost:Connect(function()local aM=tonumber(aw.Text:
-match('%d+'))if aM then aK(aM)else aw.Text=tostring(l.Flags[an])end end)local aM
-=false local function aN(aO)if aD and aD.AbsoluteSize.X>0 then local aP=math.
-clamp((aO.Position.X-aD.AbsolutePosition.X)/aD.AbsoluteSize.X,0,1)aI.Position=
-UDim2.new(aP,0,0.5,0)local aQ=Color3.fromHSV(aP,1,1)aC.BackgroundColor3=aQ if l.
-Flags[aq]~=aQ then l.Flags[aq]=aQ pcall(as,aQ)end end end l:Connect(aD.
-InputBegan,function(aO)if aO.UserInputType==Enum.UserInputType.MouseButton1 or
-aO.UserInputType==Enum.UserInputType.Touch then aM=true aN(aO)end end)l:Connect(
-c.InputEnded,function(aO)if aO.UserInputType==Enum.UserInputType.MouseButton1 or
-aO.UserInputType==Enum.UserInputType.Touch then aM=false end end)l:Connect(c.
-InputChanged,function(aO)if aM and(aO.UserInputType==Enum.UserInputType.
-MouseMovement or aO.UserInputType==Enum.UserInputType.Touch)then aN(aO)end end)l
-.ConfigUpdaters[an]=aK l.ConfigUpdaters[aq]=function(aO)if typeof(aO)=='Color3'
-then l.Flags[aq]=aO aC.BackgroundColor3=aO local aP=aO:ToHSV()aI.Position=UDim2.
-new(aP,0,0.5,0)pcall(as,aO)end end task.spawn(function()if l.Flags[an]then aK(l.
-Flags[an])pcall(ap,l.Flags[an])end if l.Flags[aq]and typeof(l.Flags[aq])==
-'Color3'then local aO=l.Flags[aq]aC.BackgroundColor3=aO local aP=aO:ToHSV()aI.
-Position=UDim2.new(aP,0,0.5,0)pcall(as,aO)end end)return{Container=au,SetMin=
-function(aO)al=aO aK(l.Flags[an])end,SetMax=function(aO)am=aO aK(l.Flags[an])end
-}end function aj:CreateInput(ak)ak=ak or{}local al=ak.Name or'Input'local am=ak.
-Placeholder or'Type here...'local an=ak.Flag or al:gsub('%s+','')local ao=l.
-Utils.GetConfigValue(an,ak.Default or'')local ap=ak.ClearTextOnFocus or false
-local aq=ak.Callback or function()end l.Flags[an]=ao local ar=l.Utils.Make(
+=Color3.new(0,0,0),BorderSizePixel=1,Parent=aE})local aK=false local function aL
+(aM)aM=math.clamp(aM,am,an)ax.Text=tostring(aM)local aN=(aM-am)/math.max(an-am,1
+)l.Utils.TBT(aA,0.1,{Size=UDim2.new(aN,0,1,0)})l.Utils.TBT(aB,0.1,{Position=
+UDim2.new(aN,0,0.5,0)})local aO=(l.Flags[ao]~=aM)l.Flags[ao]=aM if l.UpdateScale
+then l:UpdateScale(aM)end if aO then pcall(aq,aM)end end local function aM(aN)if
+ay and ay.AbsoluteSize.X>0 then local aO=math.clamp((aN.Position.X-ay.
+AbsolutePosition.X)/ay.AbsoluteSize.X,0,1)local aP=math.floor(am+((an-am)*aO))
+aL(aP)end end l:Connect(aC.InputBegan,function(aN)if aN.UserInputType==Enum.
+UserInputType.MouseButton1 or aN.UserInputType==Enum.UserInputType.Touch then aK
+=true aM(aN)end end)l:Connect(c.InputEnded,function(aN)if aN.UserInputType==Enum
+.UserInputType.MouseButton1 or aN.UserInputType==Enum.UserInputType.Touch then
+aK=false end end)l:Connect(c.InputChanged,function(aN)if aK and(aN.UserInputType
+==Enum.UserInputType.MouseMovement or aN.UserInputType==Enum.UserInputType.Touch
+)then aM(aN)end end)ax.FocusLost:Connect(function()local aN=tonumber(ax.Text:
+match('%d+'))if aN then aL(aN)else ax.Text=tostring(l.Flags[ao])end end)local aN
+=false local function aO(aP)if aE and aE.AbsoluteSize.X>0 then local aQ=math.
+clamp((aP.Position.X-aE.AbsolutePosition.X)/aE.AbsoluteSize.X,0,1)aJ.Position=
+UDim2.new(aQ,0,0.5,0)local aR=Color3.fromHSV(aQ,1,1)aD.BackgroundColor3=aR if l.
+Flags[ar]~=aR then l.Flags[ar]=aR pcall(at,aR)end end end l:Connect(aE.
+InputBegan,function(aP)if aP.UserInputType==Enum.UserInputType.MouseButton1 or
+aP.UserInputType==Enum.UserInputType.Touch then aN=true aO(aP)end end)l:Connect(
+c.InputEnded,function(aP)if aP.UserInputType==Enum.UserInputType.MouseButton1 or
+aP.UserInputType==Enum.UserInputType.Touch then aN=false end end)l:Connect(c.
+InputChanged,function(aP)if aN and(aP.UserInputType==Enum.UserInputType.
+MouseMovement or aP.UserInputType==Enum.UserInputType.Touch)then aO(aP)end end)l
+.ConfigUpdaters[ao]=aL l.ConfigUpdaters[ar]=function(aP)if typeof(aP)=='Color3'
+then l.Flags[ar]=aP aD.BackgroundColor3=aP local aQ=aP:ToHSV()aJ.Position=UDim2.
+new(aQ,0,0.5,0)pcall(at,aP)end end task.spawn(function()if l.Flags[ao]then aL(l.
+Flags[ao])pcall(aq,l.Flags[ao])end if l.Flags[ar]and typeof(l.Flags[ar])==
+'Color3'then local aP=l.Flags[ar]aD.BackgroundColor3=aP local aQ=aP:ToHSV()aJ.
+Position=UDim2.new(aQ,0,0.5,0)pcall(at,aP)end end)return{Container=av,SetMin=
+function(aP)am=aP aL(l.Flags[ao])end,SetMax=function(aP)an=aP aL(l.Flags[ao])end
+}end function ak:CreateInput(al)al=al or{}local am=al.Name or'Input'local an=al.
+Placeholder or'Type here...'local ao=al.Flag or am:gsub('%s+','')local ap=l.
+Utils.GetConfigValue(ao,al.Default or'')local aq=al.ClearTextOnFocus or false
+local ar=al.Callback or function()end l.Flags[ao]=ap local as=l.Utils.Make(
 'Frame',{Size=UDim2.new(1,0,0,60),Parent=X},{BackgroundColor3='Section'})l.Utils
-.Make('UICorner',{CornerRadius=UDim.new(0,10),Parent=ar})l.Utils.Make(
-'TextLabel',{Text=al,Size=UDim2.new(0.4,0,1,0),Position=UDim2.new(0,15,0,0),
+.Make('UICorner',{CornerRadius=UDim.new(0,10),Parent=as})l.Utils.Make(
+'TextLabel',{Text=am,Size=UDim2.new(0.4,0,1,0),Position=UDim2.new(0,15,0,0),
 BackgroundTransparency=1,FontFace=j,TextSize=14,TextXAlignment=Enum.
-TextXAlignment.Left,Parent=ar},{TextColor3='Text'})local as=l.Utils.Make('Frame'
+TextXAlignment.Left,Parent=as},{TextColor3='Text'})local at=l.Utils.Make('Frame'
 ,{Size=UDim2.new(0.5,0,0,34),AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1
-,-15,0.5,0),Parent=ar},{BackgroundColor3='Sidebar'})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(0,8),Parent=as})local at=l.Utils.Make('TextBox',{Size=
+,-15,0.5,0),Parent=as},{BackgroundColor3='Sidebar'})l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(0,8),Parent=at})local au=l.Utils.Make('TextBox',{Size=
 UDim2.new(1,-20,1,0),Position=UDim2.new(0,10,0,0),BackgroundTransparency=1,
-PlaceholderText=am,Text=ao,FontFace=j,TextSize=13,ClearTextOnFocus=ap,Parent=as}
-,{TextColor3='Text',PlaceholderColor3='SubText'})l:Connect(at.FocusLost,function
-(au)l.Flags[an]=at.Text pcall(aq,at.Text)end)local function au(av)at.Text=
-tostring(av)l.Flags[an]=at.Text pcall(aq,at.Text)end l.ConfigUpdaters[an]=au
-return{SetValue=au,GetValue=function()return l.Flags[an]end}end function aj:
-CreateSection(ak)ak=ak or{}local al=ak.Name or'Section'local am=l.Utils.Make(
-'TextLabel',{Text=al,Size=UDim2.new(1,0,0,35),BackgroundTransparency=1,FontFace=
+PlaceholderText=an,Text=ap,FontFace=j,TextSize=13,ClearTextOnFocus=aq,Parent=at}
+,{TextColor3='Text',PlaceholderColor3='SubText'})l:Connect(au.FocusLost,function
+(av)l.Flags[ao]=au.Text pcall(ar,au.Text)end)local function av(aw)au.Text=
+tostring(aw)l.Flags[ao]=au.Text pcall(ar,au.Text)end l.ConfigUpdaters[ao]=av
+return{SetValue=av,GetValue=function()return l.Flags[ao]end}end function ak:
+CreateSection(al)al=al or{}local am=al.Name or'Section'local an=l.Utils.Make(
+'TextLabel',{Text=am,Size=UDim2.new(1,0,0,35),BackgroundTransparency=1,FontFace=
 j,TextSize=13,TextXAlignment=Enum.TextXAlignment.Left,Parent=X},{TextColor3=
-'SubText'})l.Utils.Make('UIPadding',{PaddingTop=UDim.new(0,15),Parent=am})return
-{SetText=function(an)am.Text=an end}end function aj:CreateDivider(ak)ak=ak or{}
-local al=ak.Text or''local am=ak.Parent or X local an=ak.LayoutOrder or 0 local
-ao=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,30),BackgroundTransparency=1,
-LayoutOrder=an,Parent=am})local ap=l.Utils.Make('UIListLayout',{FillDirection=
+'SubText'})l.Utils.Make('UIPadding',{PaddingTop=UDim.new(0,15),Parent=an})return
+{SetText=function(ao)an.Text=ao end}end function ak:CreateDivider(al)al=al or{}
+local am=al.Text or''local an=al.Parent or X local ao=al.LayoutOrder or 0 local
+ap=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,30),BackgroundTransparency=1,
+LayoutOrder=ao,Parent=an})local aq=l.Utils.Make('UIListLayout',{FillDirection=
 Enum.FillDirection.Horizontal,VerticalAlignment=Enum.VerticalAlignment.Center,
 HorizontalAlignment=Enum.HorizontalAlignment.Center,Padding=UDim.new(0,12),
-SortOrder=Enum.SortOrder.LayoutOrder,Parent=ao})local aq=l.Utils.Make('Frame',{
-LayoutOrder=1,Size=UDim2.new(0.35,0,0,1),BorderSizePixel=0,Parent=ao},{
-BackgroundColor3='Stroke'})local ar=Instance.new('UIGradient',aq)ar.Transparency
+SortOrder=Enum.SortOrder.LayoutOrder,Parent=ap})local ar=l.Utils.Make('Frame',{
+LayoutOrder=1,Size=UDim2.new(0.35,0,0,1),BorderSizePixel=0,Parent=ap},{
+BackgroundColor3='Stroke'})local as=Instance.new('UIGradient',ar)as.Transparency
 =NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(
-1,0)})local as=l.Utils.Make('TextLabel',{LayoutOrder=2,Text=al,AutomaticSize=
+1,0)})local at=l.Utils.Make('TextLabel',{LayoutOrder=2,Text=am,AutomaticSize=
 Enum.AutomaticSize.X,Size=UDim2.new(0,0,1,0),BackgroundTransparency=1,Font=Enum.
-Font.GothamMedium,TextSize=12,Parent=ao},{TextColor3='SubText'})local at=l.Utils
+Font.GothamMedium,TextSize=12,Parent=ap},{TextColor3='SubText'})local au=l.Utils
 .Make('Frame',{LayoutOrder=3,Size=UDim2.new(0.35,0,0,1),BorderSizePixel=0,Parent
-=ao},{BackgroundColor3='Stroke'})local au=Instance.new('UIGradient',at)au.
+=ap},{BackgroundColor3='Stroke'})local av=Instance.new('UIGradient',au)av.
 Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),
-NumberSequenceKeypoint.new(1,1)})return{SetText=function(av)as.Text=av end}end
-function aj:CreateLabel(ak)ak=ak or{}local al=ak.Text or'Label'local am=ak.Icon
-local an=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.
+NumberSequenceKeypoint.new(1,1)})return{SetText=function(aw)at.Text=aw end}end
+function ak:CreateLabel(al)al=al or{}local am=al.Text or'Label'local an=al.Icon
+local ao=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.
 AutomaticSize.Y,BackgroundTransparency=1,Parent=X})l.Utils.Make('UIListLayout',{
 FillDirection=Enum.FillDirection.Horizontal,VerticalAlignment=Enum.
 VerticalAlignment.Center,Padding=UDim.new(0,12),SortOrder=Enum.SortOrder.
-LayoutOrder,Parent=an})l.Utils.Make('UIPadding',{PaddingTop=UDim.new(0,6),
-PaddingBottom=UDim.new(0,6),Parent=an})if am and am~=''then local ao=l.Utils.
+LayoutOrder,Parent=ao})l.Utils.Make('UIPadding',{PaddingTop=UDim.new(0,6),
+PaddingBottom=UDim.new(0,6),Parent=ao})if an and an~=''then local ap=l.Utils.
 Make('ImageLabel',{LayoutOrder=1,Size=UDim2.new(0,26,0,26),
-BackgroundTransparency=1,Parent=an})if am=='avatar'then ao.Image=
+BackgroundTransparency=1,Parent=ao})if an=='avatar'then ap.Image=
 'rbxthumb://type=AvatarHeadShot&id='..g.UserId..'&w=150&h=150'l.Utils.Make(
-'UICorner',{CornerRadius=UDim.new(1,0),Parent=ao})l.Utils.Make('UIStroke',{
-Parent=ao},{Color='Stroke'})local ap=l.Utils.Make('TextLabel',{Size=UDim2.new(1,
+'UICorner',{CornerRadius=UDim.new(1,0),Parent=ap})l.Utils.Make('UIStroke',{
+Parent=ap},{Color='Stroke'})local aq=l.Utils.Make('TextLabel',{Size=UDim2.new(1,
 0,1,0),BackgroundTransparency=1,Text='A',Font=Enum.Font.GothamBold,TextSize=14,
-Visible=a.AnonymousMode or false,Parent=ao},{TextColor3='Accent'})if a.
-AnonymousMode then ao.ImageTransparency=1 ao.BackgroundColor3=Color3.new(0,0,0)
-ao.BackgroundTransparency=0 end table.insert(l.AnonItems.Avatars,{ImageObj=ao,
-Letter=ap})else ao.Image=am l.ThemeObjects[ao]={ImageColor3='Accent'}ao.
-ImageColor3=l.CurrentTheme.Accent end end local ao=l.Utils.Make('TextLabel',{
-LayoutOrder=2,Size=UDim2.new(1,(am and am~='')and-38 or 0,0,0),AutomaticSize=
+Visible=a.AnonymousMode or false,Parent=ap},{TextColor3='Accent'})if a.
+AnonymousMode then ap.ImageTransparency=1 ap.BackgroundColor3=Color3.new(0,0,0)
+ap.BackgroundTransparency=0 end table.insert(l.AnonItems.Avatars,{ImageObj=ap,
+Letter=aq})else ap.Image=an l.ThemeObjects[ap]={ImageColor3='Accent'}ap.
+ImageColor3=l.CurrentTheme.Accent end end local ap=l.Utils.Make('TextLabel',{
+LayoutOrder=2,Size=UDim2.new(1,(an and an~='')and-38 or 0,0,0),AutomaticSize=
 Enum.AutomaticSize.Y,BackgroundTransparency=1,FontFace=j,TextSize=14,
 TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.
-Center,TextWrapped=true,RichText=true,Parent=an},{TextColor3='Text'})if am==
-'avatar'then local ap=al:gsub(g.DisplayName,'%%s')table.insert(l.AnonItems.Names
-,{Obj=ao,Format=ap})ao.Text=string.format(ap,a.AnonymousMode and'Hidden User'or
-g.DisplayName)else ao.Text=al end return{SetText=function(ap)ao.Text=ap end}end
-function aj:CreateNotice(ak)ak=ak or{}local al=ak.Text or'Notice'local am=l.
+Center,TextWrapped=true,RichText=true,Parent=ao},{TextColor3='Text'})if an==
+'avatar'then local aq=am:gsub(g.DisplayName,'%%s')table.insert(l.AnonItems.Names
+,{Obj=ap,Format=aq})ap.Text=string.format(aq,a.AnonymousMode and'Hidden User'or
+g.DisplayName)else ap.Text=am end return{SetText=function(aq)ap.Text=aq end}end
+function ak:CreateNotice(al)al=al or{}local am=al.Text or'Notice'local an=l.
 Utils.Make('Frame',{Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,
 BackgroundTransparency=0.5,Parent=X},{BackgroundColor3='Section'})l.Utils.Make(
-'UICorner',{CornerRadius=UDim.new(0,6),Parent=am})l.Utils.Make('UIStroke',{
-Thickness=1.5,Transparency=0.1,Parent=am},{Color='Red'})l.Utils.Make('UIPadding'
+'UICorner',{CornerRadius=UDim.new(0,6),Parent=an})l.Utils.Make('UIStroke',{
+Thickness=1.5,Transparency=0.1,Parent=an},{Color='Red'})l.Utils.Make('UIPadding'
 ,{PaddingTop=UDim.new(0,10),PaddingBottom=UDim.new(0,10),PaddingLeft=UDim.new(0,
-12),PaddingRight=UDim.new(0,12),Parent=am})local an=l.Utils.Make('Frame',{Size=
-UDim2.new(0,3,1,0),Position=UDim2.new(0,-12,0,0),BorderSizePixel=0,Parent=am},{
+12),PaddingRight=UDim.new(0,12),Parent=an})local ao=l.Utils.Make('Frame',{Size=
+UDim2.new(0,3,1,0),Position=UDim2.new(0,-12,0,0),BorderSizePixel=0,Parent=an},{
 BackgroundColor3='Red'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,6),
-Parent=an})l.Utils.Make('ImageLabel',{Size=UDim2.new(0,16,0,16),Position=UDim2.
-new(0,4,0,1),BackgroundTransparency=1,Image='rbxassetid://11877677509',Parent=am
-},{ImageColor3='Red'})local ao=l.Utils.Make('TextLabel',{Text=al,Size=UDim2.new(
+Parent=ao})l.Utils.Make('ImageLabel',{Size=UDim2.new(0,16,0,16),Position=UDim2.
+new(0,4,0,1),BackgroundTransparency=1,Image='rbxassetid://11877677509',Parent=an
+},{ImageColor3='Red'})local ap=l.Utils.Make('TextLabel',{Text=am,Size=UDim2.new(
 1,-26,0,0),Position=UDim2.new(0,26,0,0),AutomaticSize=Enum.AutomaticSize.Y,
 BackgroundTransparency=1,FontFace=j,TextSize=12,TextWrapped=true,TextXAlignment=
 Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,RichText=true,
-Parent=am},{TextColor3='Text'})return{SetText=function(ap)ao.Text=ap end}end
-function aj:CreateShopGrid(ak)ak=ak or{}local al=ak.Items or{}local am=ak.
-Callback or function()end local an=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,0)
+Parent=an},{TextColor3='Text'})return{SetText=function(aq)ap.Text=aq end}end
+function ak:CreateShopGrid(al)al=al or{}local am=al.Items or{}local an=al.
+Callback or function()end local ao=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,0)
 ,AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Parent=X})l.Utils.
 Make('UIGridLayout',{CellSize=UDim2.new(0.48,0,0,130),CellPadding=UDim2.new(0.04
-,0,0,18),SortOrder=Enum.SortOrder.LayoutOrder,Parent=an})for ao,ap in ipairs(al)
-do local aq=l.Utils.Make('TextButton',{Text='',AutoButtonColor=false,
-ClipsDescendants=false,Parent=an},{BackgroundColor3='Section'})l.Utils.Make(
-'UICorner',{CornerRadius=UDim.new(0,14),Parent=aq})local ar=l.Utils.Make('Frame'
+,0,0,18),SortOrder=Enum.SortOrder.LayoutOrder,Parent=ao})for ap,aq in ipairs(am)
+do local ar=l.Utils.Make('TextButton',{Text='',AutoButtonColor=false,
+ClipsDescendants=false,Parent=ao},{BackgroundColor3='Section'})l.Utils.Make(
+'UICorner',{CornerRadius=UDim.new(0,14),Parent=ar})local as=l.Utils.Make('Frame'
 ,{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ClipsDescendants=true,ZIndex=
-10,Parent=aq})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,14),Parent=ar})
-local as=l.Utils.Make('Frame',{Size=UDim2.new(0.6,0,0,3),Position=UDim2.new(0.5,
-0,0,-8),AnchorPoint=Vector2.new(0.5,1),BorderSizePixel=0,ZIndex=5,Parent=aq},{
+10,Parent=ar})l.Utils.Make('UICorner',{CornerRadius=UDim.new(0,14),Parent=as})
+local at=l.Utils.Make('Frame',{Size=UDim2.new(0.6,0,0,3),Position=UDim2.new(0.5,
+0,0,-8),AnchorPoint=Vector2.new(0.5,1),BorderSizePixel=0,ZIndex=5,Parent=ar},{
 BackgroundColor3='Accent'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),
-Parent=as})local at=l.Utils.Make('ImageLabel',{Size=UDim2.new(0,70,0,70),
+Parent=at})local au=l.Utils.Make('ImageLabel',{Size=UDim2.new(0,70,0,70),
 Position=UDim2.new(0.5,0,0,15),AnchorPoint=Vector2.new(0.5,0),
-BackgroundTransparency=1,ZIndex=1,ScaleType=Enum.ScaleType.Fit,Image=ap.Image or
-'rbxassetid://0',ImageColor3=Color3.fromRGB(220,220,220),Parent=aq})local au=l.
+BackgroundTransparency=1,ZIndex=1,ScaleType=Enum.ScaleType.Fit,Image=aq.Image or
+'rbxassetid://0',ImageColor3=Color3.fromRGB(220,220,220),Parent=ar})local av=l.
 Utils.Make('Frame',{Size=UDim2.new(1,0,0.7,0),Position=UDim2.new(0,0,1,0),
-AnchorPoint=Vector2.new(0,1),BackgroundTransparency=1,ZIndex=2,Parent=aq})local
-av=Instance.new('UIGradient')av.Rotation=90 av.Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(1,0.1)})av.Color=
-ColorSequence.new(Color3.new(0,0,0))av.Parent=au local aw=l.Utils.Make(
-'TextLabel',{Text=ap.Name:upper(),Size=UDim2.new(1,-10,0,20),Position=UDim2.new(
+AnchorPoint=Vector2.new(0,1),BackgroundTransparency=1,ZIndex=2,Parent=ar})local
+aw=Instance.new('UIGradient')aw.Rotation=90 aw.Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(1,0.1)})aw.Color=
+ColorSequence.new(Color3.new(0,0,0))aw.Parent=av local ax=l.Utils.Make(
+'TextLabel',{Text=aq.Name:upper(),Size=UDim2.new(1,-10,0,20),Position=UDim2.new(
 0.5,0,1,-5),AnchorPoint=Vector2.new(0.5,1),BackgroundTransparency=1,TextColor3=
 Color3.new(1,1,1),Font=Enum.Font.GothamBold,TextSize=13,TextTruncate=Enum.
-TextTruncate.AtEnd,ZIndex=3,Parent=aq})l.Utils.Make('UIStroke',{Thickness=1.5,
-Transparency=0.4,Parent=aw})local ax=l.Utils.Make('TextLabel',{Text=ap.Price,
+TextTruncate.AtEnd,ZIndex=3,Parent=ar})l.Utils.Make('UIStroke',{Thickness=1.5,
+Transparency=0.4,Parent=ax})local ay=l.Utils.Make('TextLabel',{Text=aq.Price,
 Size=UDim2.new(1,-10,0,15),Position=UDim2.new(0.5,0,1,-22),AnchorPoint=Vector2.
 new(0.5,1),BackgroundTransparency=1,Font=Enum.Font.GothamBlack,TextSize=12,
-ZIndex=3,Parent=aq})if ap.Price=='FREE'then ax.TextColor3=Color3.fromRGB(46,204,
-113)else l.ThemeObjects[ax]={TextColor3='Accent'}ax.TextColor3=l.CurrentTheme.
-Accent end l.Utils.Make('UIStroke',{Thickness=1,Transparency=0.5,Parent=ax})if
-ap.VipOnly then local ay=l.Utils.Make('TextLabel',{Text='(Only for VIP)',Size=
+ZIndex=3,Parent=ar})if aq.Price=='FREE'then ay.TextColor3=Color3.fromRGB(46,204,
+113)else l.ThemeObjects[ay]={TextColor3='Accent'}ay.TextColor3=l.CurrentTheme.
+Accent end l.Utils.Make('UIStroke',{Thickness=1,Transparency=0.5,Parent=ay})if
+aq.VipOnly then local az=l.Utils.Make('TextLabel',{Text='(Only for VIP)',Size=
 UDim2.new(1,-10,0,12),Position=UDim2.new(0.5,0,1,-38),AnchorPoint=Vector2.new(
 0.5,1),BackgroundTransparency=1,TextColor3=Color3.fromRGB(255,215,0),Font=Enum.
-Font.GothamBold,TextSize=10,ZIndex=3,Parent=aq})l.Utils.Make('UIStroke',{
-Thickness=1,Transparency=0.5,Parent=ay})end local ay=Instance.new('UIScale',aq)l
-:Connect(aq.MouseEnter,function()l.Utils.TBT(at,0.4,{ImageColor3=Color3.new(1,1,
-1),Size=UDim2.new(0,80,0,80)},Enum.EasingStyle.Quint)l.Utils.TBT(as,0.3,{Size=
-UDim2.new(0.8,0,0,4)})end)l:Connect(aq.MouseLeave,function()l.Utils.TBT(at,0.4,{
+Font.GothamBold,TextSize=10,ZIndex=3,Parent=ar})l.Utils.Make('UIStroke',{
+Thickness=1,Transparency=0.5,Parent=az})end local az=Instance.new('UIScale',ar)l
+:Connect(ar.MouseEnter,function()l.Utils.TBT(au,0.4,{ImageColor3=Color3.new(1,1,
+1),Size=UDim2.new(0,80,0,80)},Enum.EasingStyle.Quint)l.Utils.TBT(at,0.3,{Size=
+UDim2.new(0.8,0,0,4)})end)l:Connect(ar.MouseLeave,function()l.Utils.TBT(au,0.4,{
 ImageColor3=Color3.fromRGB(220,220,220),Size=UDim2.new(0,70,0,70)},Enum.
-EasingStyle.Quint)l.Utils.TBT(as,0.3,{Size=UDim2.new(0.6,0,0,3)})end)l:Connect(
-aq.MouseButton1Down,function()l.Utils.TBT(ay,0.1,{Scale=0.95})end)l:Connect(aq.
-MouseButton1Click,function()l.Utils.TBT(ay,0.15,{Scale=1},Enum.EasingStyle.
-Bounce)l.Utils.CreateRipple(ar)pcall(am,ap.Value or ap.Name)end)end end function
-aj:CreateModeToggle(ak)ak=ak or{}local al=ak.Name or'Mode Toggle'local am=ak.
-Description or''local an=ak.Flag or al:gsub('%s+','')local ao=l.Utils.
-GetConfigValue(an..'_State',ak.DefaultState or false)local ap=ak.Modes or{}local
-aq=l.Utils.GetConfigValue(an..'_Mode',ak.DefaultMode or(ap[1]and ap[1].Name)or''
-)local ar=ak.ToggleCallback or function()end local as=ak.ModeCallback or
-function()end local at=ak.Settings l.Flags[an..'_State']=ao l.Flags[an..'_Mode']
-=aq local au=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,70),
+EasingStyle.Quint)l.Utils.TBT(at,0.3,{Size=UDim2.new(0.6,0,0,3)})end)l:Connect(
+ar.MouseButton1Down,function()l.Utils.TBT(az,0.1,{Scale=0.95})end)l:Connect(ar.
+MouseButton1Click,function()l.Utils.TBT(az,0.15,{Scale=1},Enum.EasingStyle.
+Bounce)l.Utils.CreateRipple(as)pcall(an,aq.Value or aq.Name)end)end end function
+ak:CreateModeToggle(al)al=al or{}local am=al.Name or'Mode Toggle'local an=al.
+Description or''local ao=al.Flag or am:gsub('%s+','')local ap=l.Utils.
+GetConfigValue(ao..'_State',al.DefaultState or false)local aq=al.Modes or{}local
+ar=l.Utils.GetConfigValue(ao..'_Mode',al.DefaultMode or(aq[1]and aq[1].Name)or''
+)local as=al.ToggleCallback or function()end local at=al.ModeCallback or
+function()end local au=al.Settings l.Flags[ao..'_State']=ap l.Flags[ao..'_Mode']
+=ar local av=l.Utils.Make('Frame',{Size=UDim2.new(1,0,0,70),
 BackgroundTransparency=0.2,Parent=X},{BackgroundColor3='Section'})l.Utils.Make(
-'UICorner',{CornerRadius=UDim.new(0,12),Parent=au})l.Utils.Make('UIStroke',{
-Thickness=1.5,Transparency=0.6,Parent=au},{Color='Stroke'})l.Utils.Make(
-'TextLabel',{Text=al,Size=UDim2.new(1,-165,0,20),Position=UDim2.new(0,20,0,15),
+'UICorner',{CornerRadius=UDim.new(0,12),Parent=av})l.Utils.Make('UIStroke',{
+Thickness=1.5,Transparency=0.6,Parent=av},{Color='Stroke'})l.Utils.Make(
+'TextLabel',{Text=am,Size=UDim2.new(1,-165,0,20),Position=UDim2.new(0,20,0,15),
 BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=16,TextXAlignment=
-Enum.TextXAlignment.Left,Parent=au},{TextColor3='Text'})l.Utils.Make('TextLabel'
-,{Text=am,Size=UDim2.new(1,-165,0,15),Position=UDim2.new(0,20,0,38),
+Enum.TextXAlignment.Left,Parent=av},{TextColor3='Text'})l.Utils.Make('TextLabel'
+,{Text=an,Size=UDim2.new(1,-165,0,15),Position=UDim2.new(0,20,0,38),
 BackgroundTransparency=1,FontFace=j,TextSize=13,TextXAlignment=Enum.
-TextXAlignment.Left,Parent=au},{TextColor3='SubText'})local av=l.Utils.Make(
+TextXAlignment.Left,Parent=av},{TextColor3='SubText'})local aw=l.Utils.Make(
 'TextButton',{Text='',Size=UDim2.new(0,48,0,26),AnchorPoint=Vector2.new(1,0.5),
-Position=UDim2.new(1,-20,0.5,0),Parent=au},{BackgroundColor3=ao and'Accent'or
-'ToggleOff'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=av})
-local aw=UDim2.new(1,-23,0.5,0)local ax=UDim2.new(0,3,0.5,0)local ay=l.Utils.
+Position=UDim2.new(1,-20,0.5,0),Parent=av},{BackgroundColor3=ap and'Accent'or
+'ToggleOff'})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1,0),Parent=aw})
+local ax=UDim2.new(1,-23,0.5,0)local ay=UDim2.new(0,3,0.5,0)local az=l.Utils.
 Make('Frame',{Size=UDim2.new(0,20,0,20),AnchorPoint=Vector2.new(0,0.5),Position=
-ao and aw or ax,Parent=av},{BackgroundColor3='Knob'})l.Utils.Make('UICorner',{
-CornerRadius=UDim.new(1,0),Parent=ay})local az=self:CreateSubPage({Name=al..
-' Modes'})local aA=az.Container for aB,aC in ipairs(aA:GetChildren())do if aC:
-IsA('UIListLayout')then aC:Destroy()end end l.Utils.Make('UIGridLayout',{
+ap and ax or ay,Parent=aw},{BackgroundColor3='Knob'})l.Utils.Make('UICorner',{
+CornerRadius=UDim.new(1,0),Parent=az})local aA=self:CreateSubPage({Name=am..
+' Modes'})local aB=aA.Container for aC,aD in ipairs(aB:GetChildren())do if aD:
+IsA('UIListLayout')then aD:Destroy()end end l.Utils.Make('UIGridLayout',{
 CellSize=UDim2.new(0,160,0,140),CellPadding=UDim2.new(0,15,0,15),SortOrder=Enum.
-SortOrder.LayoutOrder,Parent=aA})local aB={}for aC,aD in ipairs(ap)do local aE=l
+SortOrder.LayoutOrder,Parent=aB})local aC={}for aD,aE in ipairs(aq)do local aF=l
 .Utils.Make('TextButton',{Size=UDim2.new(1,0,1,0),BackgroundColor3=Color3.
-fromRGB(255,255,255),Text='',Parent=aA})l.Utils.Make('UICorner',{CornerRadius=
-UDim.new(0,16),Parent=aE})local aF=l.Utils.Make('UIStroke',{Thickness=4,Color=
-Color3.fromRGB(0,0,0),Parent=aE})local aG=l.Utils.Make('Frame',{Size=UDim2.new(
+fromRGB(255,255,255),Text='',Parent=aB})l.Utils.Make('UICorner',{CornerRadius=
+UDim.new(0,16),Parent=aF})local aG=l.Utils.Make('UIStroke',{Thickness=4,Color=
+Color3.fromRGB(0,0,0),Parent=aF})local aH=l.Utils.Make('Frame',{Size=UDim2.new(
 0.8,0,0,4),Position=UDim2.new(0.1,0,0,12),BackgroundColor3=Color3.fromRGB(150,0,
-0),BorderSizePixel=0,Parent=aE})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1
-,0),Parent=aG})l.Utils.Make('ImageLabel',{Size=UDim2.new(0.8,0,0.5,0),Position=
+0),BorderSizePixel=0,Parent=aF})l.Utils.Make('UICorner',{CornerRadius=UDim.new(1
+,0),Parent=aH})l.Utils.Make('ImageLabel',{Size=UDim2.new(0.8,0,0.5,0),Position=
 UDim2.new(0.1,0,0.25,0),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Fit,
-Image=aD.Image or'',Parent=aE})l.Utils.Make('TextLabel',{Size=UDim2.new(1,0,0,20
-),Position=UDim2.new(0,0,1,-28),BackgroundTransparency=1,Text=string.upper(aD.
+Image=aE.Image or'',Parent=aF})l.Utils.Make('TextLabel',{Size=UDim2.new(1,0,0,20
+),Position=UDim2.new(0,0,1,-28),BackgroundTransparency=1,Text=string.upper(aE.
 Name),Font=Enum.Font.Bangers,TextSize=22,TextColor3=Color3.fromRGB(0,0,0),Parent
-=aE})aB[aD.Name]=aF local aH=Instance.new('UIScale',aE)l:Connect(aE.
-MouseButton1Click,function()l.Flags[an..'_Mode']=aD.Name l.Utils.TBT(aH,0.1,{
-Scale=0.9},Enum.EasingStyle.Sine)task.delay(0.1,function()l.Utils.TBT(aH,0.15,{
-Scale=1},Enum.EasingStyle.Bounce)end)for aI,aJ in pairs(aB)do aJ.Color=(aI==aD.
-Name)and Color3.fromRGB(220,20,20)or Color3.fromRGB(0,0,0)end pcall(as,aD.Name)
-end)end if aB[aq]then aB[aq].Color=Color3.fromRGB(220,20,20)end local aC=l.Utils
+=aF})aC[aE.Name]=aG local aI=Instance.new('UIScale',aF)l:Connect(aF.
+MouseButton1Click,function()l.Flags[ao..'_Mode']=aE.Name l.Utils.TBT(aI,0.1,{
+Scale=0.9},Enum.EasingStyle.Sine)task.delay(0.1,function()l.Utils.TBT(aI,0.15,{
+Scale=1},Enum.EasingStyle.Bounce)end)for aJ,aK in pairs(aC)do aK.Color=(aJ==aE.
+Name)and Color3.fromRGB(220,20,20)or Color3.fromRGB(0,0,0)end pcall(at,aE.Name)
+end)end if aC[ar]then aC[ar].Color=Color3.fromRGB(220,20,20)end local aD=l.Utils
 .Make('ImageButton',{Size=UDim2.new(0,20,0,20),AnchorPoint=Vector2.new(1,0.5),
 Position=UDim2.new(1,-80,0.5,0),BackgroundTransparency=1,Image=
-'rbxassetid://7734053495',Parent=au})l.ThemeObjects[aC]={ImageColor3='SubText'}
-aC.ImageColor3=l.CurrentTheme.SubText local aD=Instance.new('UIScale',aC)l:
-Connect(aC.MouseEnter,function()l.Utils.TBT(aD,0.2,{Scale=1.15})l.Utils.TBT(aC,
-0.2,{ImageColor3=l.CurrentTheme.Accent})end)l:Connect(aC.MouseLeave,function()l.
-Utils.TBT(aD,0.2,{Scale=1})l.Utils.TBT(aC,0.2,{ImageColor3=l.CurrentTheme.
-SubText})end)l:Connect(aC.MouseButton1Click,function()l.Utils.CreateRipple(aC)az
-:Open()end)local function aE(aF)if l.Flags[an..'_State']==aF then return end l.
-Flags[an..'_State']=aF l.ThemeObjects[av]['BackgroundColor3']=aF and'Accent'or
-'ToggleOff'l.Utils.TBT(av,0.25,{BackgroundColor3=aF and l.CurrentTheme.Accent or
-l.CurrentTheme.ToggleOff})l.Utils.TBT(ay,0.25,{Position=aF and aw or ax})if aF
-then l.Utils.ApplyGradient(av,l.CurrentTheme.Accent)else local aG=av:
-FindFirstChild('DuskShine_Gradient')if aG then aG:Destroy()end end pcall(ar,aF)
-end l.ConfigUpdaters[an..'_State']=function(aF)aE(aF)end l:Connect(av.
-MouseButton1Click,function()aE(not l.Flags[an..'_State'])end)return{Container=au
-,SetState=aE,GetState=function()return l.Flags[an..'_State']end,GetMode=function
-()return l.Flags[an..'_Mode']end}end if#self.Tabs==1 then r:SelectTab(aj)end
-return aj end local af=l.Utils.Make('ScrollingFrame',{Name='GlobalSearchPage',
+'rbxassetid://7734053495',Parent=av})l.ThemeObjects[aD]={ImageColor3='SubText'}
+aD.ImageColor3=l.CurrentTheme.SubText local aE=Instance.new('UIScale',aD)l:
+Connect(aD.MouseEnter,function()l.Utils.TBT(aE,0.2,{Scale=1.15})l.Utils.TBT(aD,
+0.2,{ImageColor3=l.CurrentTheme.Accent})end)l:Connect(aD.MouseLeave,function()l.
+Utils.TBT(aE,0.2,{Scale=1})l.Utils.TBT(aD,0.2,{ImageColor3=l.CurrentTheme.
+SubText})end)l:Connect(aD.MouseButton1Click,function()l.Utils.CreateRipple(aD)aA
+:Open()end)local function aF(aG)if l.Flags[ao..'_State']==aG then return end l.
+Flags[ao..'_State']=aG l.ThemeObjects[aw]['BackgroundColor3']=aG and'Accent'or
+'ToggleOff'l.Utils.TBT(aw,0.25,{BackgroundColor3=aG and l.CurrentTheme.Accent or
+l.CurrentTheme.ToggleOff})l.Utils.TBT(az,0.25,{Position=aG and ax or ay})if aG
+then l.Utils.ApplyGradient(aw,l.CurrentTheme.Accent)else local aH=aw:
+FindFirstChild('DuskShine_Gradient')if aH then aH:Destroy()end end pcall(as,aG)
+end l.ConfigUpdaters[ao..'_State']=function(aG)aF(aG)end l:Connect(aw.
+MouseButton1Click,function()aF(not l.Flags[ao..'_State'])end)return{Container=av
+,SetState=aF,GetState=function()return l.Flags[ao..'_State']end,GetMode=function
+()return l.Flags[ao..'_Mode']end}end if#self.Tabs==1 then r:SelectTab(ak)end
+return ak end local af=l.Utils.Make('ScrollingFrame',{Name='GlobalSearchPage',
 Size=UDim2.new(1,-20,1,-10),Position=UDim2.new(0,10,0,5),BackgroundTransparency=
 1,BorderSizePixel=0,ScrollBarThickness=3,Visible=false,ZIndex=50,Parent=aa},{
 ScrollBarImageColor3='SubText'})local ag=l.Utils.Make('UIListLayout',{Padding=
@@ -824,8 +826,8 @@ UDim2.new(0,0,0,ag.AbsoluteContentSize.Y+20)end)local ah={}local function ai()af
 .Visible=false for aj,ak in pairs(ah)do if aj and ak.Parent then aj.Parent=ak.
 Parent aj.LayoutOrder=ak.OriginalOrder aj.Visible=ak.OriginalVisible end end
 table.clear(ah)if r and r.CurrentTab then for aj,ak in ipairs(r.Tabs)do if ak.
-Btn==r.CurrentTab then ak.Page.Visible=true break end end end end l:Connect(R:
-GetPropertyChangedSignal('Text'),function()local aj=string.lower(R.Text):match(
+Btn==r.CurrentTab then ak.Page.Visible=true break end end end end l:Connect(S:
+GetPropertyChangedSignal('Text'),function()local aj=string.lower(S.Text):match(
 '^%s*(.-)%s*$')or''if aj==''then ai()return end for ak,al in ipairs(r.Tabs)do al
 .Page.Visible=false end af.Visible=true if not next(ah)then local ak=0 for al,am
 in ipairs(r.Tabs)do ak=ak+1 local an=0 for ao,ap in ipairs(am.Page:GetChildren()
@@ -850,14 +852,14 @@ local ak=aj.Position local al=af.AbsolutePosition local am=af.AbsoluteSize if ak
 .X>=al.X and ak.X<=al.X+am.X and ak.Y>=al.Y and ak.Y<=al.Y+am.Y then for an,ao
 in pairs(ah)do if an.Parent==af and an.Visible then local ap=an.AbsolutePosition
 local aq=an.AbsoluteSize if ak.X>=ap.X and ak.X<=ap.X+aq.X and ak.Y>=ap.Y and ak
-.Y<=ap.Y+aq.Y then R.Text=''r:SelectTab(ao.TabRef)task.spawn(function()task.
+.Y<=ap.Y+aq.Y then S.Text=''r:SelectTab(ao.TabRef)task.spawn(function()task.
 wait(0.15)local ar=an.AbsolutePosition.Y-ao.Parent.AbsolutePosition.Y+ao.Parent.
 CanvasPosition.Y l.Utils.TBT(ao.Parent,0.3,{CanvasPosition=Vector2.new(0,ar-15)}
 ,Enum.EasingStyle.Cubic)local as=an:FindFirstChildOfClass('UIStroke')if as then
 local at=as.Color local au=as.Thickness l.Utils.TBT(as,0.2,{Color=l.CurrentTheme
 .Accent,Thickness=2.5})task.wait(0.6)l.Utils.TBT(as,0.5,{Color=at,Thickness=au})
 end end)break end end end end end end)function r:Build()task.spawn(function()l:
-RunLoader(C,function()C.Visible=true l.Utils.TBT(C,0.5,{GroupTransparency=0})end
+RunLoader(D,function()D.Visible=true l.Utils.TBT(D,0.5,{GroupTransparency=0})end
 ,v)end)end return r end function l:Notify(aa,ab,ac,ad,ae)ac=ac or 3 local af=ad
 or'rbxassetid://283952329'if tonumber(af)then af='rbxassetid://'..af end if ae
 and tonumber(ae)then ae='rbxassetid://'..ae end local ag=h:FindFirstChild(
