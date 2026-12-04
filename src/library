@@ -42,11 +42,23 @@ function Library:Destroy()
     end
     table.clear(self.Connections)
     
-    local oldMega = PlayerGui:FindFirstChild("DuskShine_Mega")
+    local oldMega = PlayerGui and PlayerGui:FindFirstChild("DuskShine_Mega")
     if oldMega then oldMega:Destroy() end
     
-    local oldEco = PlayerGui:FindFirstChild("DuskShine_Eco")
+    local oldEco = PlayerGui and PlayerGui:FindFirstChild("DuskShine_Eco")
     if oldEco then oldEco:Destroy() end
+
+    local oldMob = PlayerGui and PlayerGui:FindFirstChild("DuskShine_MobileHUD")
+    if oldMob then oldMob:Destroy() end
+    pcall(function()
+        local hui = gethui and gethui()
+        local hMob = hui and hui:FindFirstChild("DuskShine_MobileHUD")
+        if hMob then hMob:Destroy() end
+    end)
+    pcall(function()
+        local cMob = CoreGui and CoreGui:FindFirstChild("DuskShine_MobileHUD")
+        if cMob then cMob:Destroy() end
+    end)
 end
 Library.Unload = Library.Destroy
 
@@ -397,24 +409,44 @@ function Library:CreateWindow(config)
     })
     Library.Utils.Make("UIListLayout", { HorizontalAlignment = "Right", VerticalAlignment = "Bottom", Padding = UDim.new(0, 5), Parent = NotifyHolder })
 
-    local initScalePct = tonumber(SharedEnv.UIScaleSize) or 100
-    local BaseScale = initScalePct / 100
-    local MainUIScale = Library.Utils.Make("UIScale", { Parent = ScreenGui, Scale = BaseScale })
+    local winBaseW = (customSize.X.Offset > 0) and customSize.X.Offset or 680
+    local winBaseH = (customSize.Y.Offset > 0) and customSize.Y.Offset or 450
 
-    -- ВОТ ЭТА ФУНКЦИЯ ДОЛЖНА БЫТЬ ТУТ:
-    Library.CurrentScaleVal = BaseScale
+    local initScalePct = tonumber(SharedEnv.UIScaleSize) or 100
+    if not (SharedEnv.DuskConfigCache and SharedEnv.DuskConfigCache["Settings_UIScaleV2"]) and initScalePct < 75 then
+        initScalePct = 100
+        SharedEnv.UIScaleSize = 100
+    end
+    initScalePct = math.clamp(initScalePct, 60, 150)
+
+    local MainUIScale = Library.Utils.Make("UIScale", { Parent = ScreenGui, Scale = 1 })
+
+    local function ComputeEffectiveScale(userScaleMul)
+        local vp = (Camera and Camera.ViewportSize) or Vector2.new(1920, 1080)
+        if vp.X <= 0 or vp.Y <= 0 then
+            vp = Vector2.new(1920, 1080)
+        end
+        local fitH = (vp.Y * 0.855) / winBaseH
+        local fitW = (vp.X * 0.92) / winBaseW
+        local autoBase = math.clamp(math.min(fitH, fitW), 0.64, 1.0)
+        local maxFit = math.max(0.58, math.min((vp.X - 10) / winBaseW, (vp.Y + 36) / winBaseH))
+        return math.clamp(autoBase * userScaleMul, 0.45, math.min(maxFit, 1.75))
+    end
+
+    Library.CurrentScaleVal = initScalePct / 100
     function Library:UpdateScale(val)
-        local num = tonumber(val) or 100
+        local num = math.clamp(tonumber(val) or 100, 60, 150)
         self.CurrentScaleVal = num / 100
         SharedEnv.UIScaleSize = num
-        local Viewport = Camera and Camera.ViewportSize or Vector2.new(1920, 1080)
-        MainUIScale.Scale = Viewport.X < 700 and (self.CurrentScaleVal * (Viewport.X / 700)) or self.CurrentScaleVal
+        MainUIScale.Scale = ComputeEffectiveScale(self.CurrentScaleVal)
+    end
+    function Library:RefreshViewportScale()
+        MainUIScale.Scale = ComputeEffectiveScale(self.CurrentScaleVal or 1)
     end
     Library:UpdateScale(initScalePct)
 
     Library:Connect(Camera:GetPropertyChangedSignal("ViewportSize"), function()
-        local Viewport = Camera.ViewportSize
-        MainUIScale.Scale = Viewport.X < 700 and (Library.CurrentScaleVal * (Viewport.X / 700)) or Library.CurrentScaleVal
+        Library:RefreshViewportScale()
     end)
 
     local MainFrame = Library.Utils.Make("CanvasGroup", {
@@ -785,7 +817,8 @@ function Library:CreateWindow(config)
     -- Используем Library:Connect! Если UI закроют, коннекты умрут сами.
     Library:Connect(UserInputService.InputChanged, function(input)
         if input == dragInput and dragging then
-            local delta = input.Position - dragStart
+            local scaleDiv = math.max(MainUIScale.Scale, 0.25)
+            local delta = (input.Position - dragStart) / scaleDiv
             MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
         end
     end)
@@ -800,13 +833,39 @@ function Library:CreateWindow(config)
     -- 5. ОБЪЕКТ ОКНА (WINDOW OBJECT)
     -- ==========================================
     Window = {
+        ScreenGui = ScreenGui,
+        UIScale = MainUIScale,
         MainFrame = MainFrame,
         TabsContainer = TabsContainer,
         PagesContainer = Pages,
         Tabs = {}, 
         CurrentTab = nil,
-        ToggleMenu = ToggleMinimize
+        ToggleMenu = ToggleMinimize,
+        _InstantHiddenState = nil
     }
+
+    function Window:SetInstantHidden(hidden)
+        if hidden then
+            if not self._InstantHiddenState then
+                self._InstantHiddenState = {
+                    Main = MainFrame.Visible,
+                    Floating = FloatingWidget.Visible,
+                    Open = OpenBtn.Visible
+                }
+            end
+            dragging = false
+            MainFrame.Visible = false
+            FloatingWidget.Visible = false
+            OpenBtn.Visible = false
+        else
+            self._InstantHiddenState = nil
+            FloatingWidget.Visible = false
+            OpenBtn.Visible = false
+            MainFrame.Size = customSize
+            MainFrame.GroupTransparency = 0
+            MainFrame.Visible = true
+        end
+    end
 
     function Window:SetOnlineStatus(countText)
         OnlineText.Text = tostring(countText)
